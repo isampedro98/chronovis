@@ -85,21 +85,17 @@ La primera versión pública debería:
 - venir con demo funcional
 - incluir estilos base reutilizables
 
-## Qué Falta
+## Roadmap de publicación
 
-Los próximos pasos reales son estos:
+- **0.1.x beta — base:** visualización comparativa, filtros, búsqueda, lista, detalle, CLI y empaquetado.
+- **0.2.x beta — API y personalización:** múltiples tracks, locale y textos configurables, temas claro/oscuro, callbacks y renderizado personalizado de detalles.
+- **0.3.x beta — calidad y rendimiento:** tests de integración, validación de datasets, benchmarks reproducibles para 100/1.000/10.000 eventos, evaluación del bundle CommonJS/ESM y consumidores Next.js y Vite.
+- **0.4.x beta — experiencia del desarrollador:** documentación API, ejemplos independientes (historia, software, investigación, genealogía), playground JSON y mejoras del CLI. Evaluar importación y exportación JSON/CSV e imagen mediante casos de uso reales.
+- **1.0.0 — release estable:** ejecutar el checklist de publicación, revisar compatibilidad y obtener aprobación del owner.
 
-1. Consolidar todavía más estilos dentro del paquete y reducir aún más la dependencia del demo.
-2. Revisar la API pública para que no exponga decisiones demasiado atadas a este dataset.
-3. Separar la demo a una estructura tipo `apps/demo-next` cuando convenga.
-4. Preparar documentación mínima de publicación:
-   - instalación
-   - quick start
-   - ejemplo simple
-   - ejemplo comparativo
-   - theming
-   - componentes opcionales
-5. Recién después evaluar publicación real en npm / GitHub.
+## Licencia
+
+Código original MIT; las dependencias y fuentes de terceros conservan sus propios derechos. Ver [licensing and attribution](LICENSING.md).
 
 ## Principio Rector
 

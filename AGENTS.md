@@ -18,6 +18,7 @@
 - For UI changes check desktop and mobile; verify search, category/period filters, list/timeline, zoom, keyboard navigation, Escape, related events, source links, and empty states.
 - Add focused tests for new pure logic. Record bugs and limitations in docs instead of presenting unchecked claims as validated.
 - No credentials, tokens, generated dist, tarballs, or env files in Git.
+- Original code is MIT-licensed. Preserve third-party copyright and license notices; verify permission before incorporating externally sourced code, datasets, or media. Do not label third-party material as MIT by default.
 
 ## Releases
 
