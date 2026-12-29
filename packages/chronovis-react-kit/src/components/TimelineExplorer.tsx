@@ -1,5 +1,7 @@
 "use client";
 
+import { useTimelineLocale } from "./TimelineLocaleProvider";
+
 import type { TimelineCategory, TimelinePeriod } from "../types/timeline";
 
 interface TimelineExplorerProps {
@@ -18,29 +20,30 @@ interface TimelineExplorerProps {
 }
 
 export function TimelineExplorer(props: TimelineExplorerProps) {
+  const { messages: m } = useTimelineLocale();
   return (
-    <section className="chronovis-explorer" aria-label="Explorar eventos">
+    <section className="chronovis-explorer" aria-label={m.explorerLabel}>
       <div className="chronovis-explorer__top">
-        <h2>Explorar la cronología</h2>
-        <div className="chronovis-segment" aria-label="Tipo de visualización">
-          <button type="button" aria-pressed={props.view === "timeline"} onClick={() => props.onView("timeline")}>Timeline</button>
-          <button type="button" aria-pressed={props.view === "list"} onClick={() => props.onView("list")}>Lista</button>
+        <h2>{m.explorerTitle}</h2>
+        <div className="chronovis-segment" aria-label={m.viewLabel}>
+          <button type="button" aria-pressed={props.view === "timeline"} onClick={() => props.onView("timeline")}>{m.timeline}</button>
+          <button type="button" aria-pressed={props.view === "list"} onClick={() => props.onView("list")}>{m.list}</button>
         </div>
       </div>
       <div className="chronovis-explorer__fields">
-        <label>Buscar<input type="search" placeholder="Nombre o descripción" value={props.query} onChange={e => props.onQuery(e.target.value)} /></label>
-        <label>Categoría<select value={props.category} onChange={e => props.onCategory(e.target.value)}>
-          <option value="">Todas las categorías</option>
+        <label>{m.search}<input type="search" placeholder={m.searchPlaceholder} value={props.query} onChange={e => props.onQuery(e.target.value)} /></label>
+        <label>{m.category}<select value={props.category} onChange={e => props.onCategory(e.target.value)}>
+          <option value="">{m.allCategories}</option>
           {props.categories.map(c => <option key={c.id} value={c.id}>{c.label}</option>)}
         </select></label>
-        <label>Período<select value={props.period} onChange={e => props.onPeriod(e.target.value)}>
-          <option value="">Todos los períodos</option>
+        <label>{m.period}<select value={props.period} onChange={e => props.onPeriod(e.target.value)}>
+          <option value="">{m.allPeriods}</option>
           {props.periods.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
         </select></label>
       </div>
       <div className="chronovis-explorer__footer">
-        <span aria-live="polite">{props.count} {props.count === 1 ? "evento" : "eventos"}</span>
-        <button type="button" onClick={props.onReset}>Limpiar filtros</button>
+        <span aria-live="polite">{props.count} {props.count === 1 ? m.eventSingular : m.events}</span>
+        <button type="button" onClick={props.onReset}>{m.clearFilters}</button>
       </div>
     </section>
   );

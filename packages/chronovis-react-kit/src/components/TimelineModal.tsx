@@ -1,20 +1,31 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useTimelineLocale } from "./TimelineLocaleProvider";
+
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { formatTimelineEventDate } from "../lib/date";
 import type { TimelineCategory, TimelineEvent, TimelineSource } from "../types/timeline";
 
-interface TimelineModalSource extends TimelineSource {
+export interface TimelineModalSource extends TimelineSource {
   kindLabel?: string;
 }
 
-interface TimelineModalProps {
+export interface TimelineDetailContext {
+  event: TimelineEvent;
+  category: TimelineCategory | null;
+  relatedEvents: TimelineEvent[];
+  sources: TimelineModalSource[];
+  onClose: () => void;
+  onSelectEvent: (eventId: string) => void;
+}
+export interface TimelineModalProps {
   event: TimelineEvent | null;
   category?: TimelineCategory | null;
   relatedEvents?: TimelineEvent[];
   sources?: TimelineModalSource[];
   onClose: () => void;
   onSelectEvent: (eventId: string) => void;
+  renderEventDetails?: (context: TimelineDetailContext) => ReactNode;
 }
 
 export function TimelineModal({
@@ -23,8 +34,10 @@ export function TimelineModal({
   relatedEvents = [],
   sources = [],
   onClose,
-  onSelectEvent
+  onSelectEvent,
+  renderEventDetails
 }: TimelineModalProps) {
+  const { locale, messages: m } = useTimelineLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const isOpen = event !== null;
@@ -52,7 +65,7 @@ export function TimelineModal({
           <div>
 
             <h2 id={titleId} className="chronovis-modal-title">{event.title}</h2>
-            <p className="chronovis-modal-date">{formatTimelineEventDate(event)}</p>
+            <p className="chronovis-modal-date">{formatTimelineEventDate(event, locale, m.ongoing)}</p>
           </div>
 
           <div className="chronovis-modal-actions">
@@ -72,19 +85,21 @@ export function TimelineModal({
               onClick={onClose}
               className="chronovis-modal-close"
             >
-              Cerrar
+              {m.close}
             </button>
           </div>
         </div>
 
-        <div className="chronovis-modal-sections">
+        {renderEventDetails ? <div className="chronovis-modal-sections">{renderEventDetails({
+          event, category: category ?? null, relatedEvents, sources, onClose, onSelectEvent
+        })}</div> : <div className="chronovis-modal-sections">
           <section>
-            <p className="chronovis-modal-section-label">Resumen</p>
+            <p className="chronovis-modal-section-label">{m.summary}</p>
             <p className="chronovis-modal-summary">{event.summary}</p>
           </section>
 
           {relatedEvents.length > 0 && <section>
-            <p className="chronovis-modal-section-label">Eventos relacionados</p>
+            <p className="chronovis-modal-section-label">{m.relatedEvents}</p>
             <div className="chronovis-modal-related-list">
               {relatedEvents.map((relatedEvent) => (
                 <button
@@ -100,7 +115,7 @@ export function TimelineModal({
           </section>}
 
           {sources.length > 0 && <section>
-            <p className="chronovis-modal-section-label">Fuentes</p>
+            <p className="chronovis-modal-section-label">{m.sources}</p>
             <div className="chronovis-modal-sources">
               {sources.map((source) => (
                 <a
@@ -124,7 +139,7 @@ export function TimelineModal({
               ))}
             </div>
           </section>}
-        </div>
+        </div>}
       </div>
     </dialog>
   );

@@ -38,8 +38,8 @@ Each event requires a unique ID, title, group/category, point or range type, ISO
 
 ## Version status
 
-- Demo: **0.2.0-beta.1**
-- Kit: **0.1.0-beta.1**, package candidate; not published to npm yet.
+- Demo: **0.2.1-beta.1**
+- Kit: **0.2.0-beta.1**, package candidate; not published to npm yet.
 
 The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. See [release checklist](docs/RELEASING.md).
 

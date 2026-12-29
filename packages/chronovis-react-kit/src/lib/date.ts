@@ -1,44 +1,17 @@
 import type { TimelineEvent } from "../types/timeline";
+import { DEFAULT_LOCALE, getTimelineMessages, resolveTimelineLocale } from "./locale";
 
-const fullDateFormatter = new Intl.DateTimeFormat("es-AR", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC"
-});
-
-const monthDateFormatter = new Intl.DateTimeFormat("es-AR", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC"
-});
-
-const yearFormatter = new Intl.DateTimeFormat("es-AR", {
-  year: "numeric",
-  timeZone: "UTC"
-});
-
-function pickFormatter(rawDate: string) {
-  if (/^\d{4}$/.test(rawDate)) {
-    return yearFormatter;
-  }
-
-  if (/^\d{4}-\d{2}$/.test(rawDate)) {
-    return monthDateFormatter;
-  }
-
-  return fullDateFormatter;
+export function formatTimelineDate(rawDate: string, locale = DEFAULT_LOCALE) {
+  const options: Intl.DateTimeFormatOptions = { year: "numeric", timeZone: "UTC" };
+  if (!/^\d{4}$/.test(rawDate)) options.month = "short";
+  if (!/^\d{4}(-\d{2})?$/.test(rawDate)) options.day = "numeric";
+  return new Intl.DateTimeFormat(resolveTimelineLocale(locale), options).format(new Date(rawDate));
 }
 
-export function formatTimelineDate(rawDate: string) {
-  return pickFormatter(rawDate).format(new Date(rawDate));
-}
-
-export function formatTimelineEventDate(event: TimelineEvent) {
+export function formatTimelineEventDate(event: TimelineEvent, locale = DEFAULT_LOCALE, ongoingLabel = getTimelineMessages(locale).ongoing) {
   if (!event.end) {
-    return formatTimelineDate(event.start);
+    return formatTimelineDate(event.start, locale);
   }
-
-  const endLabel = event.isOngoing ? "Actualidad" : formatTimelineDate(event.end);
-  return `${formatTimelineDate(event.start)} - ${endLabel}`;
+  const endLabel = event.isOngoing ? ongoingLabel : formatTimelineDate(event.end, locale);
+  return `${formatTimelineDate(event.start, locale)} - ${endLabel}`;
 }

@@ -51,3 +51,12 @@ export interface TimelinePeriod {
   rangeEnd: string;
   contextNote?: string;
 }
+
+export type TimelineTheme = "light" | "dark" | "system";
+export type TimelineView = "timeline" | "list";
+export type TimelineTab = "timeline" | "bibliography";
+export interface TimelineFilters {
+  query: string;
+  category: string;
+  period: string;
+}

@@ -4,6 +4,8 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 
 import { buildTimelineItems } from "../lib/items";
 import { TimelineWindowControls } from "./TimelineWindowControls";
+import { useTimelineLocale } from "./TimelineLocaleProvider";
+import type { TimelineMessages } from "../lib/locale";
 import { formatTimelineEventDate } from "../lib/date";
 import { getTimelineDisplayLabel } from "../lib/labels";
 import type { TimelineCategory, TimelineEvent, TimelineGroup } from "../types/timeline";
@@ -64,12 +66,6 @@ const YEAR_IN_MS = DAY_IN_MS * 365.25;
 const TOOLTIP_WIDTH_PX = 290;
 const TOOLTIP_SUMMARY_MAX_LENGTH = 128;
 
-const windowFormatter = new Intl.DateTimeFormat("es-AR", {
-  month: "short",
-  year: "numeric",
-  timeZone: "UTC"
-});
-
 function getPrimaryTimelineCanvasItemId(properties: TimelineEventProperties) {
   if (Array.isArray(properties.items) && properties.items.length > 0) {
     return String(properties.items[0]);
@@ -98,15 +94,15 @@ function getTooltipSummary(summary: string) {
   return `${sliced.slice(0, lastSpace > 0 ? lastSpace : sliced.length)}…`;
 }
 
-function getEventAriaLabel(event: TimelineEvent, categories: TimelineCategory[]) {
+function getEventAriaLabel(event: TimelineEvent, categories: TimelineCategory[], locale: string, messages: TimelineMessages) {
   const category = categories.find((item) => item.id === event.category);
-  const parts = [event.title, formatTimelineEventDate(event)];
+  const parts = [event.title, formatTimelineEventDate(event, locale, messages.ongoing)];
 
   if (category) {
     parts.push(category.label);
   }
 
-  parts.push("Abrir detalle");
+  parts.push(messages.openDetails);
   return parts.join(". ");
 }
 
@@ -121,6 +117,8 @@ export const TimelineBlock = memo(function TimelineBlock({
   contextNote,
   onSelect
 }: TimelineBlockProps) {
+  const { locale, messages } = useTimelineLocale();
+  const windowFormatter = useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }), [locale]);
   const surfaceFrameRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<TimelineApi | null>(null);
@@ -308,7 +306,7 @@ export const TimelineBlock = memo(function TimelineBlock({
       itemElement.tabIndex = 0;
       itemElement.setAttribute("role", "button");
       itemElement.setAttribute("aria-haspopup", "dialog");
-      itemElement.setAttribute("aria-label", getEventAriaLabel(event, categories));
+      itemElement.setAttribute("aria-label", getEventAriaLabel(event, categories, locale, messages));
     });
   }
 
@@ -341,6 +339,7 @@ export const TimelineBlock = memo(function TimelineBlock({
         groups,
         {
           editable: false,
+          locale: locale.startsWith("es") ? "es" : "en",
           groupOrder: "order",
           end: rangeEnd,
           horizontalScroll: true,
@@ -545,7 +544,7 @@ export const TimelineBlock = memo(function TimelineBlock({
       timelineRef.current?.destroy();
       timelineRef.current = null;
     };
-  }, [categories, events, fullRangeMs, groups, minimumVisibleMs, onSelect, rangeEnd, rangeStart, rangeStartMs, relatedEventMap]);
+  }, [categories, events, fullRangeMs, groups, minimumVisibleMs, rangeEnd, rangeStart, rangeStartMs, relatedEventMap, locale, messages, windowFormatter]);
 
   function handleWindowPositionChange(nextValue: number) {
     if (!timelineRef.current) {
@@ -631,16 +630,16 @@ export const TimelineBlock = memo(function TimelineBlock({
             >
               <div className="chronovis-tooltip__header">
                 <p className="chronovis-tooltip__eyebrow">
-                  {tooltipCategory?.label ?? "Evento"}
+                  {tooltipCategory?.label ?? messages.event}
                 </p>
                 {tooltipRelatedCount > 0 ? (
                   <span className="chronovis-tooltip__related-count">
-                    {tooltipRelatedCount} relacionados
+                    {tooltipRelatedCount} {messages.relatedCount}
                   </span>
                 ) : null}
               </div>
               <p className="chronovis-tooltip__title">{getTimelineDisplayLabel(tooltipEvent)}</p>
-              <p className="chronovis-tooltip__date">{formatTimelineEventDate(tooltipEvent)}</p>
+              <p className="chronovis-tooltip__date">{formatTimelineEventDate(tooltipEvent, locale, messages.ongoing)}</p>
               <p className="chronovis-tooltip__summary">{getTooltipSummary(tooltipEvent.summary)}</p>
             </div>
           ) : null}

@@ -1,3 +1,7 @@
+"use client";
+
+import { useTimelineLocale } from "./TimelineLocaleProvider";
+
 import type { TimelineSource } from "../types/timeline";
 
 interface SourcesBibliographyEntry extends TimelineSource {
@@ -14,18 +18,16 @@ interface SourcesBibliographyProps {
 
 export function SourcesBibliography({
   entries,
-  title = "Bibliografía general",
-  description = "Repertorio consolidado de fuentes institucionales, museísticas, académicas y de síntesis histórica utilizadas para construir el conjunto completo de eventos de la visualización.",
-  countLabel = "fuentes citadas en el dataset",
-  consultLabel = "Consultar fuente"
+  title, description, countLabel, consultLabel
 }: SourcesBibliographyProps) {
+  const { messages: m } = useTimelineLocale();
   return (
     <section className="chronovis-bibliography">
       <div className="chronovis-bibliography__intro">
-        <p className="chronovis-bibliography__title">{title}</p>
-        <p className="chronovis-bibliography__description">{description}</p>
+        <p className="chronovis-bibliography__title">{title ?? m.bibliographyTitle}</p>
+        <p className="chronovis-bibliography__description">{description ?? m.bibliographyDescription}</p>
         <p className="chronovis-bibliography__count">
-          {entries.length} {countLabel}
+          {entries.length} {countLabel ?? m.bibliographyCount}
         </p>
       </div>
 
@@ -56,7 +58,7 @@ export function SourcesBibliography({
                   rel="noreferrer"
                   className="chronovis-bibliography__link"
                 >
-                  {consultLabel}
+                  {consultLabel ?? m.consultSource}
                 </a>
               </div>
             </div>

@@ -5,6 +5,13 @@
   --chronovis-ink: #20323b;
   --chronovis-muted: #52636b;
   --chronovis-accent: #215d63;
+  --chronovis-accent-text: #ffffff;
+  --chronovis-subtle: #f8fafc;
+  --chronovis-note: #f6f0e3;
+  --chronovis-note-ink: #6f5028;
+  --chronovis-note-border: #c69d56;
+  --chronovis-grid: #dce2e5;
+  color-scheme: light;
   font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
   color: var(--chronovis-ink);
   min-width: 0;
@@ -14,3 +21,36 @@
 .chronovis-comparative :where(button,input,select) { font: inherit; }
 .chronovis-comparative button { cursor: pointer; }
 .chronovis-comparative :focus-visible { outline: 2px solid var(--chronovis-accent); outline-offset: 3px; }
+
+.chronovis-comparative[data-chronovis-theme="dark"] {
+  --chronovis-surface: #19272f;
+  --chronovis-canvas: #142128;
+  --chronovis-border: #3b4d56;
+  --chronovis-ink: #eaf2f3;
+  --chronovis-muted: #b0c2ca;
+  --chronovis-accent: #8ad1ce;
+  --chronovis-accent-text: #123439;
+  --chronovis-subtle: #24343c;
+  --chronovis-note: #302a22;
+  --chronovis-note-ink: #ead0a6;
+  --chronovis-note-border: #d0ae73;
+  --chronovis-grid: #33464e;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  .chronovis-comparative[data-chronovis-theme="system"] {
+  --chronovis-surface: #19272f;
+  --chronovis-canvas: #142128;
+  --chronovis-border: #3b4d56;
+  --chronovis-ink: #eaf2f3;
+  --chronovis-muted: #b0c2ca;
+  --chronovis-accent: #8ad1ce;
+  --chronovis-accent-text: #123439;
+  --chronovis-subtle: #24343c;
+  --chronovis-note: #302a22;
+  --chronovis-note-ink: #ead0a6;
+  --chronovis-note-border: #d0ae73;
+  --chronovis-grid: #33464e;
+  color-scheme: dark;
+  }
+}
