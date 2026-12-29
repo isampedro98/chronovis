@@ -23,7 +23,7 @@
     "./styles/base.css": "./dist/styles/base.css",
     "./package.json": "./package.json"
   },
-  "license": "GPL-3.0-only",
+  "license": "MIT",
   "type": "commonjs",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

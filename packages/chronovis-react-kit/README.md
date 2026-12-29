@@ -82,4 +82,4 @@ Canvas category colors are supplied by data, not predefined historical categorie
 
 ## Contributing
 
-Run the repository's `npm run check` from its root. See root AGENTS.md and docs/RELEASING.md. GPL-3.0 license.
+Run the repository's `npm run check` from its root. See root AGENTS.md and docs/RELEASING.md. [MIT License](LICENSE). Third-party dependencies retain their own licenses.

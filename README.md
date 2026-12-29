@@ -43,4 +43,8 @@ Each event requires a unique ID, title, group/category, point or range type, ISO
 
 The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. See [release checklist](docs/RELEASING.md).
 
-License: GPL-3.0 (see [LICENSE](LICENSE)).
+## License
+
+Original source code (including the library, demo, CLI, and original examples) is released under the [MIT License](LICENSE). Third-party dependencies and source materials remain subject to their respective licenses and rights. Bibliographic references, historical source materials and external media are not relicensed by this repository; see [licensing and attribution](docs/LICENSING.md).
+
+Earlier revisions published under GPL-3.0 remain available under the license attached to those revisions.

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Relicense original Chronovis code under MIT with owner approval; clarify third-party rights and retain the historical GPL-3.0 record.
+
 ## Demo 0.2.0-beta.1 / Kit 0.1.0-beta.1
 
 - Editorial atlas header with compact methodology and dataset-derived metrics.
