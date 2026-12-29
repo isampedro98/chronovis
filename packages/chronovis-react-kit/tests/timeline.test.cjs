@@ -33,3 +33,57 @@ test("external labels support point events and explicit dataset override", () =>
 test("date formatting retains precision for a year-only value", () => {
   assert.equal(formatTimelineDate("2003"), "2003");
 });
+
+const React = require("react");
+const { renderToStaticMarkup } = require("react-dom/server");
+const { ComparativeTimeline, getTimelineMessages, resolveTimelineLocale, formatTimelineEventDate } = require("../dist");
+const baseProps = {
+  groups: [{ id: "research", content: "Research" }, { id: "software", content: "Software" }, { id: "other", content: "Operations" }],
+  categories: [category, { id: "release", label: "Release", track: "software", color: "#7654aa", textColor: "#fff" }],
+  periods: [{ id: "p1", title: "Example period", rangeStart: "2000-01-01", rangeEnd: "2010-01-01" }],
+  events: [event, { ...event, id: "e2", group: "software", category: "release", title: "Example release" }],
+  defaultView: "list",
+};
+
+test("locale uses Spanish by default, English fallback and custom messages", () => {
+  assert.equal(getTimelineMessages().search, "Buscar");
+  assert.equal(getTimelineMessages("en-GB").search, "Search");
+  assert.equal(getTimelineMessages("fr-FR", { search: "Rechercher" }).search, "Rechercher");
+  assert.equal(resolveTimelineLocale("not a locale"), "es-AR");
+  const ongoing = { ...event, isOngoing: true };
+  assert.match(formatTimelineEventDate(ongoing, "en-US"), /Present$/);
+  assert.match(formatTimelineEventDate(ongoing, "es-AR", "En curso"), /En curso$/);
+});
+
+test("rendering arbitrary tracks and localized controls preserves dataset text", () => {
+  const html = renderToStaticMarkup(React.createElement(ComparativeTimeline, {
+    ...baseProps, locale: "en-US", theme: "dark", messages: { search: "Find milestones" }
+  }));
+  assert.match(html, /data-chronovis-theme="dark"/);
+  assert.match(html, /lang="en-US"/);
+  assert.match(html, /Find milestones/);
+  assert.match(html, /Clear filters/);
+  assert.match(html, /Example release/);
+  assert.match(html, /Investigación científica/);
+  assert.match(html, /Jan 1, 2001/);
+});
+
+test("controlled event detail can be replaced while preserving the accessible dialog title", () => {
+  const html = renderToStaticMarkup(React.createElement(ComparativeTimeline, {
+    ...baseProps, selectedEventId: "e2", locale: "en-US",
+    renderEventDetails: ({ event: selected, category: selectedCategory }) =>
+      React.createElement("div", { "data-custom": true }, selected.id + " " + selectedCategory.label)
+  }));
+  assert.match(html, /<dialog/);
+  assert.match(html, /aria-labelledby=/);
+  assert.match(html, /data-custom="true">e2 Release/);
+  assert.match(html, /<h2[^>]*>Example release/);
+});
+
+test("external detail integrations may disable the built-in dialog", () => {
+  const html = renderToStaticMarkup(React.createElement(ComparativeTimeline, {
+    ...baseProps, selectedEventId: "e2", showEventDetails: false
+  }));
+  assert.doesNotMatch(html, /<dialog/);
+  assert.match(html, /Example release/);
+});

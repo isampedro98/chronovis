@@ -13,7 +13,7 @@ Next.js demo (src)
 
 No imports from the kit back into the demo. The demo owns period titles, historical labels and citations. Each package layer has distinct responsibilities; the renderer adapts domain items into vis records and maps synthetic context-band IDs back to domain IDs.
 
-`ComparativeTimeline` owns selection, filters, view type and tabs. Filtering changes the visible event set, while the event modal and bibliography resolve against the full dataset. `TimelineBlock` owns the underlying timeline instance and current window. Zoom is constrained by period limits.
+`ComparativeTimeline` owns selection, filters, view type and tabs. Filtering changes the visible event set, while the event modal and bibliography resolve against the full dataset. `TimelineBlock` owns the underlying timeline instance and current window. Zoom is constrained by period limits. `TimelineLocaleProvider` scopes translated UI text and date formatting per instance. Optional callbacks expose filters, view, tab and selection; selection can be controlled by the consumer. The detail renderer retains the native dialog title and accessible dismissal.
 
 ## CSS
 
@@ -27,5 +27,5 @@ The demo resolves source through tsconfig aliases for fast iteration. The npm pa
 
 - Extract timeline lifecycle and DOM decoration further into hooks, cover resize/zoom and cleanup with browser tests.
 - Improve renderer update strategy so filtering can preserve zoom; current filtered event changes recreate instances.
-- Full localization for dates and labels; dark theme; additional nonhistorical examples.
+- Extend localization beyond the built-in EN/ES strings and axis languages; additional nonhistorical examples.
 - Verify estimated contrast and responsive behavior for more datasets. Add dataset validation and CI coverage for packaged consumer bundlers.

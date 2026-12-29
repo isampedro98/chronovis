@@ -1,3 +1,7 @@
+"use client";
+
+import { useTimelineLocale } from "./TimelineLocaleProvider";
+
 import type { TimelineCategory, TimelineGroup } from "../types/timeline";
 
 export interface TimelineLegendProps {
@@ -10,16 +14,17 @@ export interface TimelineLegendProps {
 }
 
 export function TimelineLegend({
-  categories, groups = [], title = "Leyenda",
-  description = "Cada color representa una categoría; las filas separan los grupos.",
+  categories, groups = [], title,
+  description,
   warsHeading, technologyHeading
 }: TimelineLegendProps) {
+  const { messages: m } = useTimelineLocale();
   const tracks = [...new Set(categories.map(category => category.track))];
   return (
     <section className="chronovis-legend">
       <div className="chronovis-legend__intro">
-        <h2 className="chronovis-legend__title">{title}</h2>
-        <p className="chronovis-legend__description">{description}</p>
+        <h2 className="chronovis-legend__title">{title ?? m.legendTitle}</h2>
+        <p className="chronovis-legend__description">{description ?? m.legendDescription}</p>
       </div>
       <div className="chronovis-legend__grid">
         {tracks.map(track => (

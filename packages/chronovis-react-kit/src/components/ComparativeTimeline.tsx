@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useMemo, useState, type CSSProperties, type ReactNode } from "react";
+import { TimelineLocaleProvider, useTimelineLocale } from "./TimelineLocaleProvider";
+import type { TimelineMessages } from "../lib/locale";
 
 import { TimelineExplorer } from "./TimelineExplorer";
 import { TimelineEventList } from "./TimelineEventList";
@@ -11,12 +13,12 @@ import type {
   TimelineEvent,
   TimelineGroup,
   TimelinePeriod,
-  TimelineSource
+  TimelineSource, TimelineTheme, TimelineView, TimelineTab, TimelineFilters
 } from "../types/timeline";
 import { SourcesBibliography } from "./SourcesBibliography";
 import { TimelineBlock } from "./TimelineBlock";
 import { TimelineLegend } from "./TimelineLegend";
-import { TimelineModal } from "./TimelineModal";
+import { TimelineModal, type TimelineDetailContext } from "./TimelineModal";
 
 interface ComparativeTimelineSource extends TimelineSource {
   kindLabel?: string;
@@ -34,30 +36,72 @@ export interface ComparativeTimelineProps {
   showBibliography?: boolean;
   timelineTabLabel?: string;
   bibliographyTabLabel?: string;
+  locale?: string;
+  messages?: Partial<TimelineMessages>;
+  theme?: TimelineTheme;
+  className?: string;
+  style?: CSSProperties & { [key: `--${string}`]: string | number | undefined };
+  /** Pass a string or null to control selection; omit for internal selection. */
+  selectedEventId?: string | null;
+  defaultSelectedEventId?: string | null;
+  defaultView?: TimelineView;
+  onEventSelect?: (event: TimelineEvent | null) => void;
+  onFiltersChange?: (filters: TimelineFilters) => void;
+  onViewChange?: (view: TimelineView) => void;
+  onTabChange?: (tab: TimelineTab) => void;
+  showEventDetails?: boolean;
+  renderEventDetails?: (context: TimelineDetailContext) => ReactNode;
 }
 
-const DEFAULT_SOURCE_KIND_LABEL = "Otras fuentes";
+const EMPTY_SOURCES: TimelineSource[] = [];
 
-export function ComparativeTimeline({
+export function ComparativeTimeline(props: ComparativeTimelineProps) {
+  return <TimelineLocaleProvider locale={props.locale} messages={props.messages}>
+    <ComparativeTimelineContent {...props} />
+  </TimelineLocaleProvider>;
+}
+
+function ComparativeTimelineContent({
   categories,
   events,
   groups,
   periods,
-  sources = [],
+  sources = EMPTY_SOURCES,
   sourceKindLabels,
   showLegend = true,
   showExplorer = true,
   showBibliography = true,
-  timelineTabLabel = "Visualización",
-  bibliographyTabLabel = "Bibliografía"
+  timelineTabLabel, bibliographyTabLabel,
+  theme = "light", className, style,
+  selectedEventId: controlledSelection,
+  defaultSelectedEventId = null,
+  defaultView = "timeline",
+  onEventSelect, onFiltersChange, onViewChange, onTabChange,
+  showEventDetails = true, renderEventDetails
 }: ComparativeTimelineProps) {
-  const [activeTab, setActiveTab] = useState<"timeline" | "bibliography">("timeline");
-  const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+  const { locale, messages } = useTimelineLocale();
+  const [activeTab, setActiveTab] = useState<TimelineTab>("timeline");
+  const [internalSelection, setInternalSelection] = useState<string | null>(defaultSelectedEventId);
+  const selectedEventId = controlledSelection === undefined ? internalSelection : controlledSelection;
 
-  const [query, setQuery] = useState("");
-  const [categoryFilter, setCategoryFilter] = useState("");
-  const [periodFilter, setPeriodFilter] = useState("");
-  const [view, setView] = useState<"timeline" | "list">("timeline");
+
+  const [filters, setFilters] = useState<TimelineFilters>({ query: "", category: "", period: "" });
+  const { query, category: categoryFilter, period: periodFilter } = filters;
+  const [view, setView] = useState<TimelineView>(defaultView);
+  function updateFilters(patch: Partial<TimelineFilters>) {
+    const next = { ...filters, ...patch };
+    setFilters(next);
+    onFiltersChange?.(next);
+  }
+  function updateView(next: TimelineView) {
+    setView(next);
+    onViewChange?.(next);
+  }
+  function updateTab(next: TimelineTab) {
+    setActiveTab(next);
+    onTabChange?.(next);
+    if (next === "bibliography") handleSelect(null);
+  }
   const filterPeriod = periods.find(period => period.id === periodFilter);
   const filteredEvents = useMemo(
     () => showExplorer ? filterTimelineEvents(events, query, categoryFilter, filterPeriod) : events,
@@ -68,6 +112,11 @@ export function ComparativeTimeline({
     () => Object.fromEntries(events.map((event) => [event.id, event])) as Record<string, TimelineEvent>,
     [events]
   );
+  const handleSelect = useCallback((id: string | null) => {
+    const event = id ? eventsById[id] ?? null : null;
+    if (controlledSelection === undefined) setInternalSelection(event?.id ?? null);
+    onEventSelect?.(event);
+  }, [controlledSelection, eventsById, onEventSelect]);
   const sourcesById = useMemo(
     () => Object.fromEntries(sources.map((source) => [source.id, source])) as Record<string, TimelineSource>,
     [sources]
@@ -94,32 +143,32 @@ export function ComparativeTimeline({
       .filter(Boolean)
       .sort((left, right) => {
         const leftKindLabel = left.kind
-          ? sourceKindLabels?.[left.kind] ?? DEFAULT_SOURCE_KIND_LABEL
-          : DEFAULT_SOURCE_KIND_LABEL;
+          ? sourceKindLabels?.[left.kind] ?? messages.otherSources
+          : messages.otherSources;
         const rightKindLabel = right.kind
-          ? sourceKindLabels?.[right.kind] ?? DEFAULT_SOURCE_KIND_LABEL
-          : DEFAULT_SOURCE_KIND_LABEL;
-        const kindCompare = leftKindLabel.localeCompare(rightKindLabel, "es");
+          ? sourceKindLabels?.[right.kind] ?? messages.otherSources
+          : messages.otherSources;
+        const kindCompare = leftKindLabel.localeCompare(rightKindLabel, locale);
 
         if (kindCompare !== 0) {
           return kindCompare;
         }
 
-        const publisherCompare = left.publisher.localeCompare(right.publisher, "es");
+        const publisherCompare = left.publisher.localeCompare(right.publisher, locale);
 
         if (publisherCompare !== 0) {
           return publisherCompare;
         }
 
-        return left.title.localeCompare(right.title, "es");
+        return left.title.localeCompare(right.title, locale);
       })
       .map((source) => ({
         ...source,
         kindLabel: source.kind
-          ? sourceKindLabels?.[source.kind] ?? DEFAULT_SOURCE_KIND_LABEL
-          : DEFAULT_SOURCE_KIND_LABEL
+          ? sourceKindLabels?.[source.kind] ?? messages.otherSources
+          : messages.otherSources
       }));
-  }, [events, showBibliography, sourceKindLabels, sourcesById]);
+  }, [events, showBibliography, sourceKindLabels, sourcesById, locale, messages.otherSources]);
 
   const selectedEvent = selectedEventId ? eventsById[selectedEventId] ?? null : null;
   const selectedCategory = selectedEvent
@@ -135,38 +184,35 @@ export function ComparativeTimeline({
         .map((source) => ({
           ...source,
           kindLabel: source.kind
-            ? sourceKindLabels?.[source.kind] ?? DEFAULT_SOURCE_KIND_LABEL
-            : DEFAULT_SOURCE_KIND_LABEL
+            ? sourceKindLabels?.[source.kind] ?? messages.otherSources
+            : messages.otherSources
         }))
     : [];
 
   return (
-    <div className="chronovis-comparative">
+    <div className={["chronovis-comparative", className].filter(Boolean).join(" ")} data-chronovis-theme={theme} style={style} lang={locale}>
       {showBibliography ? (
         <section className="chronovis-tabs-panel">
           <div className="chronovis-tabs">
             <button
               type="button"
               aria-pressed={activeTab === "timeline"}
-              onClick={() => setActiveTab("timeline")}
+              onClick={() => updateTab("timeline")}
               className={`chronovis-tab ${
                 activeTab === "timeline" ? "chronovis-tab--active" : ""
               }`}
             >
-              {timelineTabLabel}
+              {timelineTabLabel ?? messages.timelineTab}
             </button>
             <button
               type="button"
               aria-pressed={activeTab === "bibliography"}
-              onClick={() => {
-                setActiveTab("bibliography");
-                setSelectedEventId(null);
-              }}
+              onClick={() => updateTab("bibliography")}
               className={`chronovis-tab ${
                 activeTab === "bibliography" ? "chronovis-tab--active" : ""
               }`}
             >
-              {bibliographyTabLabel}
+              {bibliographyTabLabel ?? messages.bibliographyTab}
             </button>
           </div>
         </section>
@@ -177,11 +223,11 @@ export function ComparativeTimeline({
           {showExplorer && <TimelineExplorer
             categories={categories} periods={periods} query={query} category={categoryFilter}
             period={periodFilter} view={view} count={filteredEvents.length}
-            onQuery={setQuery} onCategory={setCategoryFilter} onPeriod={setPeriodFilter} onView={setView}
-            onReset={() => { setQuery(""); setCategoryFilter(""); setPeriodFilter(""); }}
+            onQuery={query => updateFilters({ query })} onCategory={category => updateFilters({ category })} onPeriod={period => updateFilters({ period })} onView={updateView}
+            onReset={() => updateFilters({ query: "", category: "", period: "" })}
           />}
-          {filteredEvents.length === 0 ? <p className="chronovis-empty" role="status">No hay eventos para estos filtros.</p>
-            : showExplorer && view === "list" ? <TimelineEventList events={filteredEvents} categories={categories} onSelect={setSelectedEventId} />
+          {filteredEvents.length === 0 ? <p className="chronovis-empty" role="status">{messages.noEvents}</p>
+            : showExplorer && view === "list" ? <TimelineEventList events={filteredEvents} categories={categories} onSelect={handleSelect} />
             : periodsWithEvents.filter(period => period.events.length > 0).map((period) => (
             <TimelineBlock
               key={period.id}
@@ -193,7 +239,7 @@ export function ComparativeTimeline({
               rangeStart={period.rangeStart}
               rangeEnd={period.rangeEnd}
               contextNote={period.contextNote}
-              onSelect={setSelectedEventId}
+              onSelect={handleSelect}
             />
           ))}
 
@@ -203,14 +249,15 @@ export function ComparativeTimeline({
         <SourcesBibliography entries={bibliographyEntries} />
       )}
 
-      <TimelineModal
+      {showEventDetails && <TimelineModal
         category={selectedCategory}
         event={selectedEvent}
-        onClose={() => setSelectedEventId(null)}
-        onSelectEvent={setSelectedEventId}
+        onClose={() => handleSelect(null)}
+        onSelectEvent={handleSelect}
         relatedEvents={selectedRelatedEvents}
         sources={selectedSources}
-      />
+        renderEventDetails={renderEventDetails}
+      />}
     </div>
   );
 }

@@ -2,11 +2,11 @@
 const { writeFileSync } = require("node:fs");
 const { resolve } = require("node:path");
 const args = process.argv.slice(2);
-if (!args.length || args[0] === "--help" || args[0] === "-h") {
+if (!args.length || args[0] === "--help" || args[0] === "-h" || (args[0] === "init" && ["--help", "-h"].includes(args[1]))) {
   console.log("Usage: npx chronovis-react-kit init [Component.tsx]\nGenerates a React timeline example (never overwrites an existing file).");
 } else if (args[0] === "--version") {
   console.log(require("../package.json").version);
-} else if (args[0] === "init" && args.length <= 2) {
+} else if (args[0] === "init" && args.length <= 2 && !args[1]?.startsWith("-")) {
   const target = resolve(args[1] || "ChronovisExample.tsx");
   const example = `"use client";
 import { ComparativeTimeline } from "chronovis-react-kit";
@@ -18,7 +18,7 @@ const categories = [{ id: "research", label: "Research", color: "#215d63", textC
 const periods = [{ id: "era", title: "Example period", rangeStart: "2000-01-01", rangeEnd: "2010-12-31" }];
 
 export default function ChronovisExample() {
-  return <ComparativeTimeline groups={groups} categories={categories} periods={periods} showBibliography={false}
+  return <ComparativeTimeline groups={groups} categories={categories} periods={periods} showBibliography={false} locale="en-US"
     events={[{ id: "example", title: "Example discovery", group: "science", category: "research",
       type: "point", start: "2005-01-01", summary: "Replace with your own data.", relatedEventIds: [] }]} />;
 }

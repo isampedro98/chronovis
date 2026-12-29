@@ -2,7 +2,7 @@
 
 React toolkit for comparative historical and editorial timelines. Supports arbitrary tracks and categories, point/range events, contextual bands, zoom, search, filters, list view, details and source bibliography.
 
-**Status:** 0.1.0-beta.1 release candidate, not yet published to npm. UI defaults are Spanish; full localization and dark theme are future work.
+**Status:** 0.2.0-beta.1 release candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
 
 ## Install after the first npm beta release
 
@@ -20,7 +20,7 @@ npm ci
 npm run build:kit
 npm pack ./packages/chronovis-react-kit
 # in an existing React application:
-npm install /path/to/chronovis-react-kit-0.1.0-beta.1.tgz vis-timeline
+npm install /path/to/chronovis-react-kit-0.2.0-beta.1.tgz vis-timeline
 ```
 
 ## Quick start
@@ -60,13 +60,45 @@ export default function Example() {
 | `sources` | Optional source catalog referenced by event source IDs |
 | `sourceKindLabels` | Optional mapping of source type to display label |
 | `showLegend`, `showBibliography`, `showExplorer` | Enable or disable optional UI (default true) |
-| `timelineTabLabel`, `bibliographyTabLabel` | Custom tab labels |
+| `timelineTabLabel`, `bibliographyTabLabel` | Custom tab labels (take precedence over locale messages) |
+| `locale`, `messages` | BCP 47 locale for dates and sorting; optional partial `TimelineMessages` overrides |
+| `theme` | `light` (default), `dark`, or `system` following the user's OS |
+| `className`, `style` | Root styling, including CSS custom properties |
+| `selectedEventId` | Controlled selection (string or null); omit for internal selection |
+| `defaultSelectedEventId`, `defaultView` | Initial uncontrolled selection and timeline/list view |
+| `onEventSelect` | Selected event object or null on deselection/dismissal |
+| `onFiltersChange`, `onViewChange`, `onTabChange` | User interaction notifications |
+| `showEventDetails`, `renderEventDetails` | Disable internal dialog or replace its content while retaining accessible header/close button |
 
 Types and utility functions are exported from the package root. Point/range items can override label placement using `labelPlacement: "external"`. Context bands require a valid start/end range. Dates are interpreted in UTC by date formatting helpers; range membership is inclusive. The bibliography covers the full supplied dataset, not just filtered events.
 
+## Localization and integration
+
+The default locale remains `es-AR`. All kit UI labels have built-in Spanish and English translations. Other valid locales use English controls by default, but localized date formatting and sorting; override messages to translate your UI. The vis canvas axis uses Spanish or English. Event content and citation metadata are your own data and are not translated.
+
+```tsx
+<ComparativeTimeline
+  groups={groups}
+  categories={categories}
+  events={events}
+  periods={periods}
+  locale="en-GB"
+  messages={{ explorerTitle: "Browse milestones" }}
+  theme="system"
+  selectedEventId={selectedId}
+  onEventSelect={event => setSelectedId(event?.id ?? null)}
+  onFiltersChange={filters => console.log(filters)}
+  renderEventDetails={({ event, category, relatedEvents, sources, onClose, onSelectEvent }) => (
+    <p>{event.summary}</p>
+  )}
+/>
+```
+
+`selectedId` is React state held by the consumer. In controlled mode, update it in the callback; an externally changed selection does not itself fire the callback. Callbacks are notifications on user interactions, not on initial render. Set `showEventDetails={false}` if you render an external detail panel. For separately mounted components use `TimelineLocaleProvider`.
+
 ## Theming
 
-Customize CSS variables on the instance (e.g. wrap it and target its `.chronovis-comparative`):
+Select a theme with `theme="light"`, `theme="dark"`, or `theme="system"`. Customize CSS variables on the instance (e.g. wrap it and target its `.chronovis-comparative`):
 
 ```css
 .my-timeline .chronovis-comparative {
@@ -78,7 +110,7 @@ Customize CSS variables on the instance (e.g. wrap it and target its `.chronovis
 }
 ```
 
-Canvas category colors are supplied by data, not predefined historical categories. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
+Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
 
 ## Contributing
 

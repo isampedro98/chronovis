@@ -7,26 +7,26 @@
 .timeline-surface .vis-panel.vis-left,
 .timeline-surface .vis-panel.vis-top,
 .timeline-surface .vis-panel.vis-bottom {
-  border-color: rgba(148, 163, 184, 0.22);
+  border-color: var(--chronovis-grid, #dce2e5);
 }
 
 .timeline-surface .vis-panel.vis-center .vis-grid.vis-vertical,
 .timeline-surface .vis-time-axis .vis-grid.vis-vertical {
-  border-color: rgba(148, 163, 184, 0.14);
+  border-color: var(--chronovis-grid, #dce2e5);
 }
 
 .timeline-surface .vis-panel.vis-center .vis-grid.vis-horizontal {
-  border-color: rgba(100, 116, 139, 0.22);
+  border-color: var(--chronovis-grid, #dce2e5);
 }
 
 .timeline-surface .vis-time-axis .vis-text {
-  color: #64748b;
+  color: var(--chronovis-muted, #52636b);
   font-size: 11px;
   font-weight: 600;
 }
 
 .timeline-surface .vis-labelset .vis-label {
-  color: #344152;
+  color: var(--chronovis-ink, #20323b);
   font-size: 13px;
   font-weight: 700;
 }
@@ -119,8 +119,8 @@
   padding: 5px 11px;
   border: 1px solid rgba(148, 163, 184, 0.9);
   border-radius: 999px;
-  background: rgba(248, 250, 252, 0.98);
-  color: #1e293b;
+  background: var(--chronovis-canvas, #fff);
+  color: var(--chronovis-ink, #20323b);
   box-shadow:
     0 8px 18px rgba(15, 23, 42, 0.1),
     0 0 0 1px rgba(255, 255, 255, 0.75) inset;
@@ -172,8 +172,8 @@
   overflow: visible;
   border: 1px solid rgba(148, 163, 184, 0.95) !important;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.98) !important;
-  color: #0f172a !important;
+  background: var(--chronovis-canvas, #fff) !important;
+  color: var(--chronovis-ink, #20323b) !important;
   box-shadow:
     0 8px 18px rgba(15, 23, 42, 0.1),
     0 0 0 1px rgba(255, 255, 255, 0.78) inset !important;

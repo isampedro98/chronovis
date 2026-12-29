@@ -3,9 +3,9 @@
   z-index: 30;
   width: 290px;
   padding: 1rem;
-  border: 1px solid rgba(226, 232, 240, 1);
+  border: 1px solid var(--chronovis-border, #d8d3c8);
   border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.95);
+  background: var(--chronovis-canvas, #fff);
   box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
   backdrop-filter: blur(10px);
   pointer-events: none;
@@ -35,7 +35,7 @@
 }
 
 .chronovis-tooltip__related-count {
-  color: #94a3b8;
+  color: var(--chronovis-muted, #52636b);
 }
 
 .chronovis-tooltip__title {
@@ -58,7 +58,7 @@
   margin-top: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.5rem;
-  color: #334155;
+  color: var(--chronovis-ink, #20323b);
 }
 
 .chronovis-modal-panel {
@@ -117,12 +117,12 @@
 
 .chronovis-modal-close {
   padding: 0.375rem 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
   border-radius: 999px;
   background: transparent;
   font-size: 0.875rem;
   font-weight: 500;
-  color: #334155;
+  color: var(--chronovis-ink, #20323b);
   transition:
     border-color 140ms ease,
     color 140ms ease;
@@ -152,7 +152,7 @@
   margin-top: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.75rem;
-  color: #334155;
+  color: var(--chronovis-ink, #20323b);
 }
 
 .chronovis-modal-related-list {
@@ -164,12 +164,12 @@
 
 .chronovis-modal-related-button {
   padding: 0.5rem 0.75rem;
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
   border-radius: 999px;
   background: var(--chronovis-canvas, #fff);
   font-size: 0.875rem;
   text-align: left;
-  color: #1e293b;
+  color: var(--chronovis-ink, #20323b);
   transition:
     border-color 140ms ease,
     color 140ms ease;
@@ -197,7 +197,7 @@
 }
 
 .chronovis-modal-source:hover {
-  border-color: #94a3b8;
+  border-color: var(--chronovis-muted, #52636b);
 }
 
 .chronovis-modal-source-title {
@@ -218,7 +218,7 @@
   padding: 0.25rem 0.625rem;
   border: 1px solid var(--chronovis-border, #d8d3c8);
   border-radius: 999px;
-  background: #f8fafc;
+  background: var(--chronovis-subtle, #f8fafc);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.16em;

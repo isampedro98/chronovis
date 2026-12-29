@@ -9,3 +9,5 @@ export * from "./components/SourcesBibliography";
 export * from "./components/ComparativeTimeline";
 
 export * from "./lib/search";
+export * from "./lib/locale";
+export * from "./components/TimelineLocaleProvider";
