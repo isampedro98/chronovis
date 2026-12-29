@@ -137,3 +137,13 @@ test("dataset integrity checks valid data, invalid dates and broken references",
   const codes = validateTimelineDataset(bad).map(issue=>issue.code);
   for (const code of ["invalid-date","unknown-related-event","unknown-source","duplicate-id","unknown-group","unknown-category","missing-end","duplicate-render-id","reversed-range"]) assert.ok(codes.includes(code),code);
 });
+
+test("native ESM and CommonJS expose the same public API and render successfully", async () => {
+  const cjs = require("chronovis-react-kit");
+  const esm = await import("chronovis-react-kit");
+  assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort());
+  assert.equal(esm.formatTimelineDate("2003"), cjs.formatTimelineDate("2003"));
+  assert.deepEqual(esm.validateTimelineDataset(baseProps), cjs.validateTimelineDataset(baseProps));
+  const html = renderToStaticMarkup(React.createElement(esm.ComparativeTimeline, {...baseProps,locale:"en-US"}));
+  assert.match(html,/Example release/);
+});

@@ -107,10 +107,16 @@ Select a theme with `theme="light"`, `theme="dark"`, or `theme="system"`. Custom
   --chronovis-ink: #22333b;
   --chronovis-muted: #52636b;
   --chronovis-accent: #215d63;
+  --chronovis-bar-height: 26px;
+  --chronovis-bar-radius: 999px;
 }
 ```
 
-Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
+Range bars default to a compact, capsule-shaped surface. The height token is a minimum, and text retains its readable size. Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
+
+## Module formats
+
+The package supplies native ESM for imports and CommonJS for require, with separate TypeScript declarations. Prefer ESM for tree-shaking and asynchronous renderer loading. Use one module format consistently per application to avoid separate React context instances. Vite and Next.js consumers are tested with the packed artifact.
 
 ## Data validation and performance
 

@@ -21,7 +21,7 @@ The `base.css` entry point imports scoped tokens, layout, canvas overrides, deta
 
 ## Distribution
 
-The demo resolves source through tsconfig aliases for fast iteration. The npm package uses compiled CommonJS and TypeScript declarations with copied CSS, bin entry and license. The CLI is a dependency-free Node scaffold tool. Publishing is manual, never a side effect of demo deploy.
+The demo resolves source through tsconfig aliases for fast iteration. The npm package uses compiled CommonJS and native ESM with corresponding TypeScript declarations with copied CSS, bin entry and license. The CLI is a dependency-free Node scaffold tool. Publishing is manual, never a side effect of demo deploy.
 
 ## Next steps
 

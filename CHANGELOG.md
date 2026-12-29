@@ -1,5 +1,11 @@
 # Changelog
 
+## Demo 0.3.0-beta.2 / Kit 0.3.0-beta.2
+
+- Slimmer capsule-shaped range bars, configurable height and radius; prevent hover scaling from stretching dates.
+- Native ESM and CommonJS exports, separate declarations, lazy renderer chunks, and parity tests.
+- Reproducible Vite browser and bundle performance fixture; measured dense timelines and documented rendering limits.
+
 ## Demo 0.3.0-beta.1 / Kit 0.3.0-beta.1
 
 - Reuse normalized search index across queries and cache locale-specific date formatters (bounded size).

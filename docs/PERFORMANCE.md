@@ -26,3 +26,45 @@ At 10,000 events the indexed batch plus its initial build took about 26.4 ms ver
 ## Scope and limitations
 
 These measurements exclude React rendering, DOM/vis-timeline layout, memory profiling, interaction latency and network/bundle loading. Cached search increases memory use by storing normalized text and timestamps. Benchmark browser startup, typing, zoom, layout, memory, and filtered instance recreation separately before claiming acceptable interactive performance at 10,000 events. Assess CommonJS versus ESM and verify Vite as separate milestones. The historical dataset is unchanged; the validation script verifies its references and dates in CI.
+
+## 0.3.0-beta.2 — bundle and browser exploration
+
+Fixture: [benchmarks/browser](../benchmarks/browser/README.md). Vite 7.3.8,
+React 19.2.6, vis-timeline 7.7.4, Linux x64, Node 24.24.0. The same consumer
+was built against the packed CommonJS-only 0.3.0-beta.1 and the dual-format
+0.3.0-beta.2. Vite emitted informational warnings about client directives in
+its client-only build and about the large standalone renderer chunk.
+
+| Consumer scenario | CommonJS-only (gzip kB JS) | ESM (gzip kB JS) |
+|---|---:|---:|
+| Date utility only | 226.89 | 0.74 |
+| Complete timeline, initial chunk | 286.15 | 69.58 |
+| Complete timeline, all JS chunks | 286.15 | 283.42 |
+
+Initial bundle excludes asynchronous vis-data (44.80 kB gzip) and standalone
+renderer (169.04 kB gzip). They are still loaded when the timeline mounts;
+the aggregate reduction is small. This is code splitting/tree-shaking, not
+a 75% reduction of the entire renderer. The distributable itself grew because
+it includes both formats.
+
+Browser measurements were obtained in Chromium using the initial beta.2
+candidate before the final CSS baseline-alignment adjustment. Median of three
+trials for 100 and 1,000 events; single exploratory trial at 10,000 list
+events. No successful 10,000-event dense canvas result within the 65-second
+external process limit for the large cases. Times are milliseconds.
+
+| events | view | mount | search | used JS heap MiB | DOM nodes |
+|---:|---|---:|---:|---:|---:|
+| 100 | list | 68.8 | 42.5 | 2.65 | 1,335 |
+| 100 | timeline | 161.4 | 54.4 | 5.21 | 1,463 |
+| 1,000 | list | 131.7 | 54.1 | 4.72 | 12,135 |
+| 1,000 | timeline | 1074.4 | 217.4 | 9.10 | 12,038 |
+| 10,000 | list | 1278.9 | 234.7 | 24.59 | 120,135 |
+| 10,000 | timeline | no sample | — | — | — |
+
+These are exploratory mount-to-observable-DOM and interaction timings, not
+complete page loads or total memory use. Dense overlap makes vis-timeline
+stacking expensive even after kit CPU optimizations. Next: window-aware
+item limiting/virtualization, preserve overview counts and related links,
+profile layout/stacking and list virtualization. Do not claim support for
+10,000 simultaneously visible events until measured.

@@ -51,14 +51,22 @@
 }
 
 .timeline-surface .vis-item.vis-range {
-  min-height: 36px;
+  min-height: var(--chronovis-bar-height, 26px);
   min-width: 20px;
+  border-radius: var(--chronovis-bar-radius, 999px);
+  box-shadow: 0 3px 9px rgba(54, 61, 67, 0.12);
 }
 
 .timeline-surface .vis-item .vis-item-content {
   padding: 7px 10px;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+.timeline-surface .vis-item.vis-range .vis-item-content {
+  padding: 3px 10px;
+  line-height: 18px;
+  vertical-align: top;
 }
 
 .timeline-surface .vis-item.vis-selected {
@@ -105,7 +113,7 @@
 
 .timeline-surface .vis-item.timeline-item--external-range .vis-item-content {
   position: absolute;
-  top: -22px;
+  top: -23px;
   left: 8px;
   overflow: visible;
   padding: 0;
@@ -236,7 +244,7 @@
 }
 
 .timeline-surface .vis-item.vis-range.timeline-hover-source {
-  transform: translateY(-3px) scale(1.08);
+  transform: translateY(-2px);
   filter: brightness(1.1) saturate(1.18);
   box-shadow:
     0 0 0 2px rgba(255, 255, 255, 0.4) inset,
@@ -245,7 +253,7 @@
 }
 
 .timeline-surface .vis-item.vis-range.timeline-hover-related {
-  transform: translateY(-2px) scale(1.06);
+  transform: translateY(-1px);
   filter: brightness(1.1) saturate(1.16);
   box-shadow:
     0 0 0 2px rgba(255, 255, 255, 0.34) inset,
