@@ -112,6 +112,12 @@ Select a theme with `theme="light"`, `theme="dark"`, or `theme="system"`. Custom
 
 Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
 
+## Data validation and performance
+
+`validateTimelineDataset({ events, categories, groups, periods, sources })` returns structured issues (`code`, `path`, `message`) for duplicate IDs, invalid ISO calendar dates, missing or reversed ranges, broken references, track mismatches, invalid colors and renderer ID collisions. It checks **typed** data semantics, not arbitrary JSON shapes. Providing no source catalog skips source-reference checks. Validation is opt-in and does not mutate data.
+
+For repeated searches outside the component, use `createTimelineSearchIndex(events).filter(query, category, period)`. Rebuild when event inputs change. Treat event arrays and fields as immutable: `ComparativeTimeline` memoizes its index by array identity. For one-off search use `filterTimelineEvents`. The benchmark measures CPU operations, not browser rendering; no large-dataset rendering guarantee is made.
+
 ## Contributing
 
 Run the repository's `npm run check` from its root. See root AGENTS.md and docs/RELEASING.md. [MIT License](LICENSE). Third-party dependencies retain their own licenses.

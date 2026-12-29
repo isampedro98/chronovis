@@ -24,4 +24,4 @@
 
 - Follow `docs/RELEASING.md`; no automatic publish from a development branch.
 - A kit release must include compiled JS, declarations, CSS, README, LICENSE and CLI; no demo dataset in the npm package.
-- Publish prereleases using a non-latest dist-tag. Obtain explicit owner approval for npm publication, creating public releases, and merging main.
+- The first npm publication must be stable kit version 1.0.0; do not publish 0.x betas or prereleases. Obtain explicit owner approval for npm publication, creating public releases, and merging main.
