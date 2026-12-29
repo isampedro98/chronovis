@@ -2,13 +2,13 @@
 
 React toolkit for comparative historical and editorial timelines. Supports arbitrary tracks and categories, point/range events, contextual bands, zoom, search, filters, list view, details and source bibliography.
 
-**Status:** 0.2.0-beta.1 release candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
+**Status:** 0.3.0-beta.3 development candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
 
-## Install after the first npm beta release
+## Install after the first stable npm release (1.0.0)
 
 ```sh
-npm install chronovis-react-kit@beta vis-timeline
-npx chronovis-react-kit@beta init ChronovisExample.tsx
+npm install chronovis-react-kit@1.0.0 vis-timeline
+npx chronovis-react-kit@1.0.0 init ChronovisExample.tsx
 ```
 
 Requires React 19, React DOM 19 and Node.js 20+ for development/CLI. The CLI creates a sample component without overwriting files, installing packages or modifying your application.
@@ -20,7 +20,7 @@ npm ci
 npm run build:kit
 npm pack ./packages/chronovis-react-kit
 # in an existing React application:
-npm install /path/to/chronovis-react-kit-0.2.0-beta.1.tgz vis-timeline
+npm install /path/to/chronovis-react-kit-0.3.0-beta.3.tgz vis-timeline
 ```
 
 ## Quick start
@@ -107,12 +107,13 @@ Select a theme with `theme="light"`, `theme="dark"`, or `theme="system"`. Custom
   --chronovis-ink: #22333b;
   --chronovis-muted: #52636b;
   --chronovis-accent: #215d63;
+  --chronovis-canvas-min-height: 96px;
   --chronovis-bar-height: 26px;
   --chronovis-bar-radius: 999px;
 }
 ```
 
-Range bars default to a compact, capsule-shaped surface. The height token is a minimum, and text retains its readable size. Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
+The canvas grows and shrinks to the rendered tracks, with a configurable minimum height. Range bars default to a compact, capsule-shaped surface. The height token is a minimum, and text retains its readable size. Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
 
 ## Module formats
 

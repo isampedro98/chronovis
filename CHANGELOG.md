@@ -1,5 +1,9 @@
 # Changelog
 
+## Demo 0.3.0-beta.3 / Kit 0.3.0-beta.3
+
+- Let the timeline canvas follow the renderer’s track height instead of reserving a fixed 500px per period. Keep a configurable minimum height.
+
 ## Demo 0.3.0-beta.2 / Kit 0.3.0-beta.2
 
 - Slimmer capsule-shaped range bars, configurable height and radius; prevent hover scaling from stretching dates.
