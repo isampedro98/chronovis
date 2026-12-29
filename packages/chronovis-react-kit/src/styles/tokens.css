@@ -11,6 +11,8 @@
   --chronovis-note-ink: #6f5028;
   --chronovis-note-border: #c69d56;
   --chronovis-grid: #dce2e5;
+  --chronovis-bar-height: 26px;
+  --chronovis-bar-radius: 999px;
   color-scheme: light;
   font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
   color: var(--chronovis-ink);

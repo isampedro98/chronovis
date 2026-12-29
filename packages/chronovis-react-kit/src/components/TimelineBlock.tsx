@@ -3,6 +3,7 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
 import { buildTimelineItems } from "../lib/items";
+import { buildRelatedEventMap } from "../lib/relations";
 import { TimelineWindowControls } from "./TimelineWindowControls";
 import { useTimelineLocale } from "./TimelineLocaleProvider";
 import type { TimelineMessages } from "../lib/locale";
@@ -148,30 +149,7 @@ export const TimelineBlock = memo(function TimelineBlock({
     () => Object.fromEntries(events.map((event) => [event.id, event])) as Record<string, TimelineEvent>,
     [events]
   );
-  const relatedEventMap = useMemo(() => {
-    const map: Record<string, string[]> = {};
-
-    for (const event of events) {
-      const relatedIds = new Set<string>();
-
-      for (const relatedEventId of getRelatedEventIds(event)) {
-        if (eventsById[relatedEventId]) {
-          relatedIds.add(relatedEventId);
-        }
-      }
-
-      for (const candidate of events) {
-        if (candidate.id !== event.id && candidate.relatedEventIds.includes(event.id)) {
-          relatedIds.add(candidate.id);
-        }
-      }
-
-      relatedIds.delete(event.id);
-      map[event.id] = Array.from(relatedIds);
-    }
-
-    return map;
-  }, [events, eventsById]);
+  const relatedEventMap = useMemo(() => buildRelatedEventMap(events), [events]);
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -256,7 +234,7 @@ export const TimelineBlock = memo(function TimelineBlock({
       setVisualHighlightState(itemId, "timeline-hover-source");
     });
 
-    for (const relatedEventId of relatedEventMap[eventId] ?? []) {
+    for (const relatedEventId of relatedEventMap.get(eventId) ?? []) {
       for (const itemId of eventItemMapRef.current[relatedEventId] ?? []) {
         setVisualHighlightState(itemId, "timeline-hover-related");
       }

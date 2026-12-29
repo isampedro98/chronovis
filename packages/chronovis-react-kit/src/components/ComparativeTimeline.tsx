@@ -6,7 +6,7 @@ import type { TimelineMessages } from "../lib/locale";
 
 import { TimelineExplorer } from "./TimelineExplorer";
 import { TimelineEventList } from "./TimelineEventList";
-import { filterTimelineEvents } from "../lib/search";
+import { createTimelineSearchIndex } from "../lib/search";
 import { intersectsPeriodRange } from "../lib/periods";
 import type {
   TimelineCategory,
@@ -103,9 +103,11 @@ function ComparativeTimelineContent({
     if (next === "bibliography") handleSelect(null);
   }
   const filterPeriod = periods.find(period => period.id === periodFilter);
+  const searchIndex = useMemo(() => showExplorer ? createTimelineSearchIndex(events) : null, [events, showExplorer]);
   const filteredEvents = useMemo(
-    () => showExplorer ? filterTimelineEvents(events, query, categoryFilter, filterPeriod) : events,
-    [events, query, categoryFilter, filterPeriod, showExplorer]
+    () => searchIndex && (query.trim() || categoryFilter || filterPeriod)
+      ? searchIndex.filter(query, categoryFilter, filterPeriod) : events,
+    [events, searchIndex, query, categoryFilter, filterPeriod]
   );
 
   const eventsById = useMemo(
@@ -124,13 +126,13 @@ function ComparativeTimelineContent({
 
   const periodsWithEvents = useMemo(
     () =>
-      periods.filter(period => !showExplorer || !periodFilter || period.id === periodFilter).map((period) => ({
+      showExplorer && view === "list" ? [] : periods.filter(period => !showExplorer || !periodFilter || period.id === periodFilter).map((period) => ({
         ...period,
         events: filteredEvents.filter((event) =>
           intersectsPeriodRange(event.start, event.end, period.rangeStart, period.rangeEnd)
         )
       })),
-    [filteredEvents, periods, periodFilter, showExplorer]
+    [filteredEvents, periods, periodFilter, showExplorer, view]
   );
 
   const bibliographyEntries = useMemo(() => {

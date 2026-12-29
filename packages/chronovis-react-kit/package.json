@@ -1,6 +1,6 @@
 {
   "name": "chronovis-react-kit",
-  "version": "0.2.0-beta.1",
+  "version": "0.3.0-beta.2",
   "private": false,
   "description": "React toolkit for comparative historical and editorial timelines",
   "sideEffects": [
@@ -16,8 +16,14 @@
   },
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "require": "./dist/index.js",
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
       "default": "./dist/index.js"
     },
     "./styles/base.css": "./dist/styles/base.css",
@@ -58,5 +64,6 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "prepack": "npm run build"
-  }
+  },
+  "module": "./dist/esm/index.js"
 }

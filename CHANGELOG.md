@@ -1,5 +1,19 @@
 # Changelog
 
+## Demo 0.3.0-beta.2 / Kit 0.3.0-beta.2
+
+- Slimmer capsule-shaped range bars, configurable height and radius; prevent hover scaling from stretching dates.
+- Native ESM and CommonJS exports, separate declarations, lazy renderer chunks, and parity tests.
+- Reproducible Vite browser and bundle performance fixture; measured dense timelines and documented rendering limits.
+
+## Demo 0.3.0-beta.1 / Kit 0.3.0-beta.1
+
+- Reuse normalized search index across queries and cache locale-specific date formatters (bounded size).
+- Replace quadratic relationship scans with a linear adjacency map; skip period partitioning in list view.
+- Add semantic dataset validation and verify the demo dataset in the test suite.
+- Add reproducible synthetic CPU benchmarks for 100, 1,000 and 10,000 events.
+- Reserve first npm publication for stable kit 1.0.0.
+
 ## Demo 0.2.1-beta.1 / Kit 0.2.0-beta.1
 
 - Built-in Spanish and English UI localization; BCP 47 dates, sorting and overrideable messages.
@@ -18,4 +32,4 @@
 - Built package with public JS/types/CSS exports, GPL license, and non-overwriting CLI scaffold.
 - Added contributor instructions, unit tests, CI checks, architecture and release checklist.
 
-Not yet published; full locale customization, dark theme and deeper renderer lifecycle refactoring remain planned.
+Not yet published; browser performance, renderer lifecycle improvements and ESM compatibility remain planned.

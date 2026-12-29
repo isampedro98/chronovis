@@ -89,9 +89,9 @@ La primera versión pública debería:
 
 - **0.1.x beta — base:** visualización comparativa, filtros, búsqueda, lista, detalle, CLI y empaquetado.
 - **0.2.x beta — API y personalización (implementada en 0.2.0-beta.1):** múltiples tracks, locale y textos configurables, temas claro/oscuro, callbacks y renderizado personalizado de detalles.
-- **0.3.x beta — calidad y rendimiento:** tests de integración, validación de datasets, benchmarks reproducibles para 100/1.000/10.000 eventos, evaluación del bundle CommonJS/ESM y consumidores Next.js y Vite.
+- **0.3.x beta — calidad y rendimiento (en curso):** índice de búsqueda, caché de formatos, grafo de relaciones lineal, validación de dataset y benchmarks CPU implementados en 0.3.0-beta.1. En 0.3.0-beta.2: benchmark navegador inicial, ESM/CommonJS y consumidor Vite verificados. Pendientes: optimizar canvas denso, automatizar integración y verificar más escenarios.
 - **0.4.x beta — experiencia del desarrollador:** documentación API, ejemplos independientes (historia, software, investigación, genealogía), playground JSON y mejoras del CLI. Evaluar importación y exportación JSON/CSV e imagen mediante casos de uso reales.
-- **1.0.0 — release estable:** ejecutar el checklist de publicación, revisar compatibilidad y obtener aprobación del owner.
+- **1.0.0 — primera publicación npm (estable):** ejecutar el checklist de publicación, revisar compatibilidad y obtener aprobación del owner.
 
 ## Licencia
 

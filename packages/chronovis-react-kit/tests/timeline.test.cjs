@@ -87,3 +87,63 @@ test("external detail integrations may disable the built-in dialog", () => {
   assert.doesNotMatch(html, /<dialog/);
   assert.match(html, /Example release/);
 });
+
+test("indexed filtering matches one-off filtering including invalid dates, accents and boundaries", () => {
+  const { createTimelineSearchIndex } = require("../dist");
+  const events = [event, {...event,id:"point",type:"point",start:"2004-01-01",end:undefined}, {...event,id:"invalid",start:"invalid"}];
+  const index = createTimelineSearchIndex(events);
+  for (const query of ["", "   ", "científica investigación", "absent"]) {
+    for (const category of ["", "discovery", "absent"]) {
+      for (const period of [undefined,baseProps.periods[0],{rangeStart:"2004-01-01",rangeEnd:"2004-01-01"}]) {
+        assert.deepEqual(index.filter(query,category,period), filterTimelineEvents(events,query,category,period));
+      }
+    }
+  }
+});
+test("formatter cache preserves locale, precision and invalid-date behavior", () => {
+  for (const locale of ["es-AR","en-US","fr-FR","not valid"]) {
+    for (const [date,options] of [["2003",{year:"numeric"}],["2003-02",{year:"numeric", month:"short"}],["2003-02-03",{year:"numeric",month:"short",day:"numeric"}]]) {
+      const expected = new Intl.DateTimeFormat(resolveTimelineLocale(locale), {...options,timeZone:"UTC"}).format(new Date(date));
+      assert.equal(formatTimelineDate(date,locale), expected);
+      assert.equal(formatTimelineDate(date,locale), expected);
+    }
+  }
+  assert.throws(()=>formatTimelineDate("invalid"),RangeError);
+});
+test("relationship map preserves outgoing-first order and visible-only incoming links", () => {
+  const { buildRelatedEventMap } = require("../dist/lib/relations");
+  const events = [
+    {...event,id:"a",relatedEventIds:["c","a","missing","c"]},
+    {...event,id:"b",relatedEventIds:["a"]},
+    {...event,id:"c",relatedEventIds:["b"]},
+    {...event,id:"__proto__",relatedEventIds:["a"]}
+  ];
+  const map = buildRelatedEventMap(events);
+  assert.deepEqual(map.get("a"),["c","b","__proto__"]);
+  assert.deepEqual(map.get("b"),["a","c"]);
+  assert.deepEqual(map.get("c"),["b","a"]);
+  assert.deepEqual(map.get("__proto__"),["a"]);
+});
+test("dataset integrity checks valid data, invalid dates and broken references", () => {
+  const { validateTimelineDataset } = require("../dist");
+  assert.deepEqual(validateTimelineDataset(baseProps), []);
+  const bad = {...baseProps, sources: [], events:[
+    {...event, start:"2001-02-30", relatedEventIds:["missing"], sourceIds:["missing"]},
+    {...event, group:"unknown", category:"unknown", end:undefined},
+    {...event,id:"band",renderAsContextBand:true},
+    {...event,id:"band--band"},
+    {...event,id:"reversed",start:"2006",end:"2005"}
+  ]};
+  const codes = validateTimelineDataset(bad).map(issue=>issue.code);
+  for (const code of ["invalid-date","unknown-related-event","unknown-source","duplicate-id","unknown-group","unknown-category","missing-end","duplicate-render-id","reversed-range"]) assert.ok(codes.includes(code),code);
+});
+
+test("native ESM and CommonJS expose the same public API and render successfully", async () => {
+  const cjs = require("chronovis-react-kit");
+  const esm = await import("chronovis-react-kit");
+  assert.deepEqual(Object.keys(esm).sort(), Object.keys(cjs).sort());
+  assert.equal(esm.formatTimelineDate("2003"), cjs.formatTimelineDate("2003"));
+  assert.deepEqual(esm.validateTimelineDataset(baseProps), cjs.validateTimelineDataset(baseProps));
+  const html = renderToStaticMarkup(React.createElement(esm.ComparativeTimeline, {...baseProps,locale:"en-US"}));
+  assert.match(html,/Example release/);
+});

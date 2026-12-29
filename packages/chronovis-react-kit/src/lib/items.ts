@@ -71,8 +71,8 @@ interface BuiltTimelineData {
 }
 
 export function buildTimelineItems(events: TimelineEvent[], categories: TimelineCategory[]): BuiltTimelineData {
-  const itemToEventId: Record<string, string> = {};
-  const eventToItemIds: Record<string, string[]> = {};
+  const itemToEventId: Record<string, string> = Object.create(null);
+  const eventToItemIds: Record<string, string[]> = Object.create(null);
   const items: TimelineItemRecord[] = [];
 
   const categoryById = new Map(categories.map(category => [category.id, category]));

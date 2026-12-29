@@ -1,6 +1,6 @@
 {
   "name": "tech-advancements-timeline",
-  "version": "0.2.1-beta.1",
+  "version": "0.3.0-beta.2",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -9,9 +9,11 @@
     "lint": "tsc --noEmit",
     "start": "next start",
     "build:kit": "npm --prefix packages/chronovis-react-kit run build",
-    "test": "npm run build:kit && node --test packages/chronovis-react-kit/tests/*.test.cjs",
+    "test": "npm run build:kit && node --test packages/chronovis-react-kit/tests/*.test.cjs && node scripts/validate-demo.cjs",
     "pack:kit": "npm run build:kit && npm pack --dry-run ./packages/chronovis-react-kit",
-    "check": "npm run lint && npm test && npm run build && npm run pack:kit"
+    "check": "npm run lint && npm test && npm run build && npm run pack:kit",
+    "benchmark:kit": "npm run build:kit && node scripts/benchmark-kit.cjs",
+    "validate:demo": "npm run build:kit && node scripts/validate-demo.cjs"
   },
   "dependencies": {
     "next": "^15.0.0",

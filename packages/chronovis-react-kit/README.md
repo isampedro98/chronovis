@@ -107,10 +107,22 @@ Select a theme with `theme="light"`, `theme="dark"`, or `theme="system"`. Custom
   --chronovis-ink: #22333b;
   --chronovis-muted: #52636b;
   --chronovis-accent: #215d63;
+  --chronovis-bar-height: 26px;
+  --chronovis-bar-radius: 999px;
 }
 ```
 
-Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
+Range bars default to a compact, capsule-shaped surface. The height token is a minimum, and text retains its readable size. Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
+
+## Module formats
+
+The package supplies native ESM for imports and CommonJS for require, with separate TypeScript declarations. Prefer ESM for tree-shaking and asynchronous renderer loading. Use one module format consistently per application to avoid separate React context instances. Vite and Next.js consumers are tested with the packed artifact.
+
+## Data validation and performance
+
+`validateTimelineDataset({ events, categories, groups, periods, sources })` returns structured issues (`code`, `path`, `message`) for duplicate IDs, invalid ISO calendar dates, missing or reversed ranges, broken references, track mismatches, invalid colors and renderer ID collisions. It checks **typed** data semantics, not arbitrary JSON shapes. Providing no source catalog skips source-reference checks. Validation is opt-in and does not mutate data.
+
+For repeated searches outside the component, use `createTimelineSearchIndex(events).filter(query, category, period)`. Rebuild when event inputs change. Treat event arrays and fields as immutable: `ComparativeTimeline` memoizes its index by array identity. For one-off search use `filterTimelineEvents`. The benchmark measures CPU operations, not browser rendering; no large-dataset rendering guarantee is made.
 
 ## Contributing
 
