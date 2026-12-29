@@ -1,10 +1,10 @@
 {
   "name": "chronovis-react-kit",
-  "version": "0.0.0",
-  "private": true,
+  "version": "0.1.0-beta.1",
+  "private": false,
   "description": "React toolkit for comparative historical and editorial timelines",
   "sideEffects": [
-    "./src/styles/base.css"
+    "**/*.css"
   ],
   "peerDependencies": {
     "react": "^19.0.0",
@@ -15,7 +15,48 @@
     "vis-timeline": "^7.7.3"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./styles/base.css": "./src/styles/base.css"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "require": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles/base.css": "./dist/styles/base.css",
+    "./package.json": "./package.json"
+  },
+  "license": "GPL-3.0-only",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "bin": {
+    "chronovis-react-kit": "./bin/chronovis.cjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/isampedro98/tech-advancements-timeline.git",
+    "directory": "packages/chronovis-react-kit"
+  },
+  "homepage": "https://isampedro98.github.io/tech-advancements-timeline/",
+  "bugs": {
+    "url": "https://github.com/isampedro98/tech-advancements-timeline/issues"
+  },
+  "keywords": [
+    "react",
+    "timeline",
+    "visualization",
+    "historical",
+    "comparative"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "prepack": "npm run build"
   }
 }

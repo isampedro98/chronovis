@@ -22,6 +22,7 @@ export interface TimelineEvent {
   id: string;
   title: string;
   shortTitle?: string;
+  labelPlacement?: "external";
   group: TimelineGroupId;
   category: string;
   type: EventType;

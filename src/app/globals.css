@@ -19,3 +19,26 @@ a {
   color: inherit;
   text-decoration: none;
 }
+
+/* The atlas is the demo. These editorial styles are intentionally not part of the kit. */
+body { background: #eeece5; color: #1d2b31; font-family: "IBM Plex Sans", "Segoe UI", sans-serif; }
+.atlas-hero { border-radius: 1.5rem; background: #173841; color: #f7f3e9; overflow: hidden; }
+.atlas-masthead { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .8rem; padding: 1rem clamp(1.25rem, 4vw, 3rem); border-bottom: 1px solid #ffffff26; font-size: .72rem; font-weight: 650; letter-spacing: .08em; }
+.atlas-masthead a { letter-spacing: 0; color: #e1cda4; }
+.atlas-hero__main { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(13rem, .75fr); gap: 2rem; align-items: end; padding: clamp(1.5rem, 5vw, 4.5rem) clamp(1.25rem, 4vw, 3rem) 2rem; }
+.atlas-kicker { color: #e2c08a; font-weight: 700; letter-spacing: .2em; font-size: .9rem; }
+.atlas-hero h1 { font: 500 clamp(3rem, 7.5vw, 6.2rem)/.98 Georgia, serif; letter-spacing: -.055em; margin: .7rem 0 1.2rem; }
+.atlas-intro { max-width: 37rem; line-height: 1.7; color: #d2e0dc; }
+.atlas-cta { display: inline-block; color: #18343e; background: #e9d4a9; padding: .75rem 1rem; margin-top: 1.5rem; border-radius: .4rem; font-weight: 700; font-size: .85rem; }
+.atlas-hero__data { border-left: 1px solid #ffffff33; padding-left: 1.5rem; display: grid; gap: .8rem; }
+.atlas-hero__data div { display: flex; flex-direction: column; border-bottom: 1px solid #ffffff26; padding-bottom: .9rem; }
+.atlas-hero__data strong { font: 500 2.35rem/1 Georgia, serif; color: #f7dca8; }
+.atlas-hero__data span { font-size: .78rem; margin-top: .4rem; color: #d2e0dc; }
+.atlas-method { margin: 0 clamp(1.25rem, 4vw, 3rem) 1.25rem; border-top: 1px solid #ffffff26; padding-top: 1rem; color: #d2e0dc; font-size: .85rem; }
+.atlas-method summary { cursor: pointer; font-weight: 600; }
+.atlas-method div { display: grid; gap: .7rem; margin-top: .75rem; max-width: 70rem; line-height: 1.65; }
+@media (max-width: 640px) {
+  .atlas-hero__main { grid-template-columns: 1fr; gap: 1.8rem; }
+  .atlas-hero__data { grid-template-columns: repeat(3, 1fr); border-left: 0; padding: 0; }
+  .atlas-hero__data strong { font-size: 1.8rem; }
+}

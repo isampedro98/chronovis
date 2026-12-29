@@ -1,0 +1,311 @@
+.chronovis-comparative {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.chronovis-tabs-panel,
+.chronovis-block,
+.chronovis-legend,
+.chronovis-bibliography {
+  border: 1px solid var(--chronovis-border, #d8d3c8);
+  border-radius: 1.5rem;
+  background: var(--chronovis-surface, #fcfaf6);
+  box-shadow: 0 18px 40px rgba(54, 61, 67, 0.08);
+}
+
+.chronovis-tabs-panel {
+  padding: 0.75rem;
+}
+
+.chronovis-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chronovis-tab {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
+  border-radius: 999px;
+  background: var(--chronovis-canvas, #fff);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--chronovis-muted, #475569);
+  transition:
+    border-color 140ms ease,
+    color 140ms ease,
+    background-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.chronovis-tab:hover {
+  border-color: #cbd5e1;
+  color: var(--chronovis-ink, #20323b);
+}
+
+.chronovis-tab--active {
+  border-color: var(--chronovis-ink, #20323b);
+  background: var(--chronovis-ink, #20323b);
+  color: var(--chronovis-canvas, #fff);
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.chronovis-block,
+.chronovis-bibliography {
+  padding: 1.25rem;
+}
+
+.chronovis-block__header {
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.chronovis-block__eyebrow,
+.chronovis-legend__title,
+.chronovis-bibliography__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--chronovis-muted, #475569);
+}
+
+.chronovis-block__description,
+.chronovis-legend__description,
+.chronovis-bibliography__description {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--chronovis-muted, #475569);
+}
+
+.chronovis-block__context-note {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid #fde68a;
+  border-radius: 1rem;
+  background: rgba(255, 251, 235, 0.8);
+  font-size: 0.875rem;
+  line-height: 1.75rem;
+  color: #78350f;
+}
+
+.chronovis-block__window-panel {
+  margin-bottom: 1rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.chronovis-block__window-headings {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--chronovis-muted, #475569);
+}
+
+.chronovis-block__window-slider {
+  width: 100%;
+  height: 0.5rem;
+  margin-top: 0.75rem;
+  cursor: pointer;
+  accent-color: #334155;
+}
+
+.chronovis-block__window-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--chronovis-muted, #475569);
+}
+
+.chronovis-block__canvas-scroll {
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.chronovis-block__canvas-frame {
+  position: relative;
+  min-width: 960px;
+}
+
+.chronovis-block__canvas {
+  width: 100%;
+  height: 500px;
+  overflow: hidden;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
+  border-radius: 1.4rem;
+  background: var(--chronovis-canvas, #fff);
+}
+
+.chronovis-legend__intro,
+.chronovis-bibliography__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.chronovis-legend,
+.chronovis-bibliography {
+  padding: 1.25rem;
+}
+
+.chronovis-legend__grid {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.chronovis-legend__column-title {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--chronovis-muted, #475569);
+}
+
+.chronovis-legend__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.chronovis-legend__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.chronovis-legend__swatch {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 999px;
+}
+
+.chronovis-legend__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--chronovis-ink, #20323b);
+}
+
+.chronovis-bibliography__description {
+  max-width: 48rem;
+  line-height: 1.75rem;
+}
+
+.chronovis-bibliography__count {
+  font-size: 0.75rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.chronovis-bibliography__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.chronovis-bibliography__item {
+  padding: 1rem;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
+  border-radius: 1rem;
+  background: var(--chronovis-canvas, #fff);
+  transition: border-color 140ms ease;
+}
+
+.chronovis-bibliography__item:hover {
+  border-color: #cbd5e1;
+}
+
+.chronovis-bibliography__item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.chronovis-bibliography__index {
+  min-width: 1.75rem;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #94a3b8;
+}
+
+.chronovis-bibliography__body {
+  min-width: 0;
+  flex: 1;
+}
+
+.chronovis-bibliography__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.chronovis-bibliography__kind {
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--chronovis-border, #d8d3c8);
+  border-radius: 999px;
+  background: #f8fafc;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--chronovis-muted, #475569);
+}
+
+.chronovis-bibliography__publisher {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #94a3b8;
+}
+
+.chronovis-bibliography__text {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  color: #1e293b;
+}
+
+.chronovis-bibliography__work {
+  font-style: italic;
+  color: var(--chronovis-ink, #20323b);
+}
+
+.chronovis-bibliography__link {
+  display: inline-flex;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--chronovis-muted, #475569);
+  transition: color 140ms ease;
+}
+
+.chronovis-bibliography__link:hover {
+  color: var(--chronovis-ink, #20323b);
+}
+

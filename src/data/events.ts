@@ -230,6 +230,7 @@ export const events: TimelineEvent[] = [
   },
   {
     id: "colossus",
+    labelPlacement: "external",
     title: "Colossus y la computación criptográfica de guerra",
     shortTitle: "Colossus",
     group: "technology",
@@ -244,6 +245,7 @@ export const events: TimelineEvent[] = [
   },
   {
     id: "eniac",
+    labelPlacement: "external",
     title: "ENIAC",
     group: "technology",
     category: "computing",
@@ -310,6 +312,7 @@ export const events: TimelineEvent[] = [
   },
   {
     id: "sputnik",
+    labelPlacement: "external",
     title: "Sputnik",
     group: "technology",
     category: "aerospace",
@@ -336,6 +339,7 @@ export const events: TimelineEvent[] = [
   },
   {
     id: "integrated-circuit",
+    labelPlacement: "external",
     title: "Circuito integrado",
     group: "technology",
     category: "computing",
@@ -427,6 +431,7 @@ export const events: TimelineEvent[] = [
   },
   {
     id: "berlin-wall-fall",
+    labelPlacement: "external",
     title: "Caída del Muro de Berlín",
     group: "wars",
     category: "cold-war",
@@ -439,6 +444,7 @@ export const events: TimelineEvent[] = [
   },
   {
     id: "world-wide-web",
+    labelPlacement: "external",
     title: "World Wide Web",
     shortTitle: "Web",
     group: "technology",
@@ -508,6 +514,7 @@ export const events: TimelineEvent[] = [
   },
   {
     id: "stuxnet",
+    labelPlacement: "external",
     title: "Stuxnet y la visibilidad de la ciberguerra",
     shortTitle: "Stuxnet",
     group: "technology",
