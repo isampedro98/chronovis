@@ -1,0 +1,16 @@
+.chronovis-comparative {
+  --chronovis-surface: #fcfaf6;
+  --chronovis-canvas: #ffffff;
+  --chronovis-border: #dedbd3;
+  --chronovis-ink: #20323b;
+  --chronovis-muted: #52636b;
+  --chronovis-accent: #215d63;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--chronovis-ink);
+  min-width: 0;
+}
+.chronovis-comparative *, .chronovis-comparative *::before, .chronovis-comparative *::after { box-sizing: border-box; }
+.chronovis-comparative :where(h2,h3,p,ol) { margin: 0; }
+.chronovis-comparative :where(button,input,select) { font: inherit; }
+.chronovis-comparative button { cursor: pointer; }
+.chronovis-comparative :focus-visible { outline: 2px solid var(--chronovis-accent); outline-offset: 3px; }

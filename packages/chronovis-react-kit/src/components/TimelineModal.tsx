@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useId, useRef } from "react";
 import { formatTimelineEventDate } from "../lib/date";
 import type { TimelineCategory, TimelineEvent, TimelineSource } from "../types/timeline";
 
@@ -24,17 +25,33 @@ export function TimelineModal({
   onClose,
   onSelectEvent
 }: TimelineModalProps) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const titleId = useId();
+  const isOpen = event !== null;
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!isOpen || !dialog) return;
+    const previous = document.activeElement;
+    if (!dialog.open) dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+      if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
+    };
+  }, [isOpen]);
+
   if (!event) {
     return null;
   }
 
   return (
-    <div className="chronovis-modal-overlay" onClick={onClose}>
-      <aside className="chronovis-modal-panel" onClick={(nextEvent) => nextEvent.stopPropagation()}>
+    <dialog ref={dialogRef} className="chronovis-modal-panel" aria-labelledby={titleId}
+      onCancel={e => { e.preventDefault(); onClose(); }}
+      onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
+      <div className="chronovis-modal-content" onClick={e => e.stopPropagation()}>
         <div className="chronovis-modal-header">
           <div>
-            <p className="chronovis-modal-eyebrow">Evento seleccionado</p>
-            <h2 className="chronovis-modal-title">{event.title}</h2>
+
+            <h2 id={titleId} className="chronovis-modal-title">{event.title}</h2>
             <p className="chronovis-modal-date">{formatTimelineEventDate(event)}</p>
           </div>
 
@@ -66,7 +83,7 @@ export function TimelineModal({
             <p className="chronovis-modal-summary">{event.summary}</p>
           </section>
 
-          <section>
+          {relatedEvents.length > 0 && <section>
             <p className="chronovis-modal-section-label">Eventos relacionados</p>
             <div className="chronovis-modal-related-list">
               {relatedEvents.map((relatedEvent) => (
@@ -80,9 +97,9 @@ export function TimelineModal({
                 </button>
               ))}
             </div>
-          </section>
+          </section>}
 
-          <section>
+          {sources.length > 0 && <section>
             <p className="chronovis-modal-section-label">Fuentes</p>
             <div className="chronovis-modal-sources">
               {sources.map((source) => (
@@ -106,9 +123,9 @@ export function TimelineModal({
                 </a>
               ))}
             </div>
-          </section>
+          </section>}
         </div>
-      </aside>
-    </div>
+      </div>
+    </dialog>
   );
 }

@@ -1,107 +1,46 @@
-# Línea De Tiempo De Guerra Y Tecnología
+# Chronovis — Guerra y tecnología
 
-Pagina Web: https://isampedro98.github.io/tech-advancements-timeline/
+[Demo pública](https://isampedro98.github.io/tech-advancements-timeline/) · [Documentación del kit](packages/chronovis-react-kit/README.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Releases](docs/RELEASING.md)
 
-Visualización interactiva realizada con Next.js para una consigna de Information Visualization. La aplicación compara conflictos bélicos y geopolíticos con avances científicos y tecnológicos entre `1914` y `2026`, usando un mismo eje temporal para facilitar la lectura comparativa.
+Visualización comparativa de conflictos geopolíticos y avances científicos y tecnológicos entre 1914 y 2026. Comparte un eje temporal para explorar asociaciones, no para establecer causalidad automática.
 
-## Stack
+## Development
 
-- Next.js App Router
-- TypeScript
-- Tailwind CSS
-- `vis-timeline`
-- Datos locales en `src/data/events.ts` y `src/data/sources.ts`
+Requires Node.js 20 or newer and npm.
 
-## Estado Actual
-
-- Tres bloques cronológicos:
-  - `1914-1945 · Guerras mundiales`
-  - `1946-1991 · Guerra Fría`
-  - `1992-2026 · Modernidad`
-- Dos grupos sincronizados en cada bloque:
-  - `Guerras / Geopolítica`
-  - `Tecnología / Ciencia`
-- Eventos de rango para procesos largos y eventos puntuales para hitos específicos
-- Popup de detalle al hacer click sobre un evento
-- Slider visible para desplazarse dentro de la ventana temporal cuando hay zoom
-- Leyenda separada entre conflictos y tecnología
-- Nota metodológica y breve introducción histórica
-- Bibliografía general consolidada al final
-
-## Estructura
-
-- `src/app/page.tsx`: entrada principal
-- `src/components/timeline-dashboard.tsx`: armado general de la página
-- `src/components/timeline-view.tsx`: integración directa con `vis-timeline`
-- `src/components/event-details-panel.tsx`: popup con detalle del evento
-- `src/components/bibliography.tsx`: bibliografía consolidada
-- `src/data/events.ts`: dataset de eventos
-- `src/data/sources.ts`: dataset de fuentes
-
-## Instalación
-
-```bash
-npm install
-```
-
-## Desarrollo
-
-```bash
+```sh
+npm ci
 npm run dev
-```
-
-Abrir `http://localhost:3000`.
-
-## Build
-
-```bash
+npm run lint
+npm test
 npm run build
-npm run start
+npm run pack:kit
 ```
 
-## Edición De Datos
+Open http://localhost:3000. The demo uses Next.js App Router, React, TypeScript, Tailwind and vis-timeline. It has no backend or authentication. Interactive timelines initialize on the client.
 
-Los eventos y las fuentes están desacoplados:
+## Repository
 
-- `src/data/events.ts`
-- `src/data/sources.ts`
+| Path | Responsibility |
+|---|---|
+| `src/app` | demo routes, metadata and editorial theme |
+| `src/components` | atlas introduction and demo configuration |
+| `src/data` | typed historical events and sources |
+| `packages/chronovis-react-kit` | standalone React kit, unit tests, CSS, CLI, packaging |
+| `docs` | architecture, roadmap and release process |
+| `AGENTS.md` | contributor and coding agent rules |
 
-### Estructura de evento
+The demo consumes kit source via TypeScript aliases; the published kit will consume compiled JS and declarations. The demo and kit have independent semantic versions.
 
-Cada evento usa una estructura tipada con estos campos:
+## Editing data
 
-- `id`
-- `title`
-- `shortTitle`
-- `group`
-- `category`
-- `type`
-- `renderAsContextBand`
-- `start`
-- `end`
-- `isOngoing`
-- `summary`
-- `relatedEventIds`
-- `sourceIds`
+Each event requires a unique ID, title, group/category, point or range type, ISO-format start date, summary, and related-event IDs. Optional fields include short title, end date, source IDs, context band and label placement. References must resolve to the dataset and source catalog. Preserve citation provenance.
 
-### Estructura de fuente
+## Version status
 
-Cada fuente incluye:
+- Demo: **0.2.0-beta.1**
+- Kit: **0.1.0-beta.1**, package candidate; not published to npm yet.
 
-- `id`
-- `title`
-- `publisher`
-- `url`
+The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. See [release checklist](docs/RELEASING.md).
 
-## Decisiones Técnicas
-
-- `vis-timeline` se inicializa solo en cliente dentro de `useEffect`, para evitar errores de SSR.
-- El CSS de `vis-timeline` se importa globalmente desde `src/app/layout.tsx`.
-- La aplicación no usa backend, autenticación ni base de datos.
-- La lectura histórica es interpretativa: muestra correlaciones temporales, aceleraciones y contextos compartidos, no causalidad automática.
-
-## Observaciones
-
-- El resaltado relacional por hover fue retirado para priorizar estabilidad visual.
-- La selección principal del usuario hoy ocurre por click, mediante popup.
-- La bibliografía general consolida únicamente las fuentes efectivamente utilizadas por los eventos del dataset.
+License: GPL-3.0 (see [LICENSE](LICENSE)).

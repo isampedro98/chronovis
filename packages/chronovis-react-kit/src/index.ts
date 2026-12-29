@@ -7,3 +7,5 @@ export * from "./components/TimelineModal";
 export * from "./components/TimelineLegend";
 export * from "./components/SourcesBibliography";
 export * from "./components/ComparativeTimeline";
+
+export * from "./lib/search";

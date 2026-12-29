@@ -1,7 +1,8 @@
-import type { TimelineCategory } from "../types/timeline";
+import type { TimelineCategory, TimelineGroup } from "../types/timeline";
 
-interface TimelineLegendProps {
+export interface TimelineLegendProps {
   categories: TimelineCategory[];
+  groups?: TimelineGroup[];
   title?: string;
   description?: string;
   warsHeading?: string;
@@ -9,54 +10,32 @@ interface TimelineLegendProps {
 }
 
 export function TimelineLegend({
-  categories,
-  title = "Leyenda",
-  description = "El color indica la categoría temática y la posición vertical separa los conflictos de los desarrollos tecnológicos.",
-  warsHeading = "Guerras / Geopolítica",
-  technologyHeading = "Ciencia / Tecnología"
+  categories, groups = [], title = "Leyenda",
+  description = "Cada color representa una categoría; las filas separan los grupos.",
+  warsHeading, technologyHeading
 }: TimelineLegendProps) {
-  const warCategories = categories.filter((category) => category.track === "wars");
-  const technologyCategories = categories.filter((category) => category.track === "technology");
-
+  const tracks = [...new Set(categories.map(category => category.track))];
   return (
     <section className="chronovis-legend">
       <div className="chronovis-legend__intro">
-        <p className="chronovis-legend__title">{title}</p>
+        <h2 className="chronovis-legend__title">{title}</h2>
         <p className="chronovis-legend__description">{description}</p>
       </div>
-
       <div className="chronovis-legend__grid">
-        <div>
-          <p className="chronovis-legend__column-title">{warsHeading}</p>
-          <div className="chronovis-legend__items">
-            {warCategories.map((category) => (
-              <div key={category.id} className="chronovis-legend__item">
-                <span
-                  aria-hidden
-                  className="chronovis-legend__swatch"
-                  style={{ backgroundColor: category.color }}
-                />
-                <p className="chronovis-legend__label">{category.label}</p>
-              </div>
-            ))}
+        {tracks.map(track => (
+          <div key={track}>
+            <h3 className="chronovis-legend__column-title">{groups.find(group => group.id === track)?.content
+              ?? (track === "wars" ? warsHeading : track === "technology" ? technologyHeading : undefined) ?? track}</h3>
+            <div className="chronovis-legend__items">
+              {categories.filter(category => category.track === track).map(category => (
+                <div key={category.id} className="chronovis-legend__item">
+                  <span aria-hidden className="chronovis-legend__swatch" style={{ backgroundColor: category.color }} />
+                  <p className="chronovis-legend__label">{category.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-
-        <div>
-          <p className="chronovis-legend__column-title">{technologyHeading}</p>
-          <div className="chronovis-legend__items">
-            {technologyCategories.map((category) => (
-              <div key={category.id} className="chronovis-legend__item">
-                <span
-                  aria-hidden
-                  className="chronovis-legend__swatch"
-                  style={{ backgroundColor: category.color }}
-                />
-                <p className="chronovis-legend__label">{category.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+        ))}
       </div>
     </section>
   );

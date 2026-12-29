@@ -2,8 +2,10 @@
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
+import { buildTimelineItems } from "../lib/items";
+import { TimelineWindowControls } from "./TimelineWindowControls";
 import { formatTimelineEventDate } from "../lib/date";
-import { getTimelineDisplayLabel, shouldUseExternalLabel } from "../lib/labels";
+import { getTimelineDisplayLabel } from "../lib/labels";
 import type { TimelineCategory, TimelineEvent, TimelineGroup } from "../types/timeline";
 
 interface TimelineBlockProps {
@@ -16,18 +18,6 @@ interface TimelineBlockProps {
   rangeEnd: string;
   contextNote?: string;
   onSelect: (eventId: string | null) => void;
-}
-
-interface TimelineItemRecord {
-  id: string;
-  group: string;
-  content: string;
-  subgroup: string;
-  start: string;
-  end?: string;
-  type: "point" | "range" | "background";
-  className: string;
-  title: string;
 }
 
 interface TimelineEventProperties {
@@ -69,38 +59,16 @@ interface TooltipState {
   placement: "top" | "bottom";
 }
 
-type DataSetConstructor = new (items: TimelineItemRecord[]) => unknown;
-
 const DAY_IN_MS = 1000 * 60 * 60 * 24;
 const YEAR_IN_MS = DAY_IN_MS * 365.25;
-const EXTERNAL_LABEL_DURATION_MS = YEAR_IN_MS * 1.75;
 const TOOLTIP_WIDTH_PX = 290;
 const TOOLTIP_SUMMARY_MAX_LENGTH = 128;
-
-const forcedExternalLabelIds = new Set([
-  "sputnik",
-  "stuxnet",
-  "world-wide-web",
-  "berlin-wall-fall",
-  "colossus",
-  "eniac",
-  "integrated-circuit"
-]);
 
 const windowFormatter = new Intl.DateTimeFormat("es-AR", {
   month: "short",
   year: "numeric",
   timeZone: "UTC"
 });
-
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
 
 function getPrimaryTimelineCanvasItemId(properties: TimelineEventProperties) {
   if (Array.isArray(properties.items) && properties.items.length > 0) {
@@ -130,43 +98,6 @@ function getTooltipSummary(summary: string) {
   return `${sliced.slice(0, lastSpace > 0 ? lastSpace : sliced.length)}…`;
 }
 
-function isNarrowEvent(event: TimelineEvent) {
-  return shouldUseExternalLabel(event, {
-    forceExternalLabelIds: forcedExternalLabelIds,
-    externalLabelDurationMs: EXTERNAL_LABEL_DURATION_MS
-  });
-}
-
-function buildLabelMarkup(event: TimelineEvent) {
-  const label = escapeHtml(getTimelineDisplayLabel(event));
-
-  if (isNarrowEvent(event)) {
-    return `
-      <span class="timeline-label timeline-label--external" aria-hidden="true">
-        <span class="timeline-label__text">${label}</span>
-      </span>
-    `;
-  }
-
-  return `<span class="timeline-label timeline-label--internal">${label}</span>`;
-}
-
-function getItemClassName(event: TimelineEvent, baseClassName: string) {
-  if (event.renderAsContextBand) {
-    return baseClassName;
-  }
-
-  if (!isNarrowEvent(event)) {
-    return `${baseClassName} timeline-item--internal-label`;
-  }
-
-  if (event.type === "point") {
-    return `${baseClassName} timeline-item--external-label timeline-item--external-point`;
-  }
-
-  return `${baseClassName} timeline-item--external-label timeline-item--external-range`;
-}
-
 function getEventAriaLabel(event: TimelineEvent, categories: TimelineCategory[]) {
   const category = categories.find((item) => item.id === event.category);
   const parts = [event.title, formatTimelineEventDate(event)];
@@ -177,74 +108,6 @@ function getEventAriaLabel(event: TimelineEvent, categories: TimelineCategory[])
 
   parts.push("Abrir detalle");
   return parts.join(". ");
-}
-
-interface BuiltTimelineData {
-  eventToItemIds: Record<string, string[]>;
-  itemToEventId: Record<string, string>;
-  items: TimelineItemRecord[];
-}
-
-function buildTimelineItems(events: TimelineEvent[]): BuiltTimelineData {
-  const itemToEventId: Record<string, string> = {};
-  const eventToItemIds: Record<string, string[]> = {};
-  const items: TimelineItemRecord[] = [];
-
-  for (const event of events) {
-    const baseClassName = `timeline-item category-${event.category}`;
-    const itemIds: string[] = [];
-
-    if (event.renderAsContextBand) {
-      const bandId = `${event.id}--band`;
-      const labelId = `${event.id}--label`;
-
-      items.push({
-        id: bandId,
-        group: event.group,
-        content: "",
-        subgroup: `${event.category}-background`,
-        start: event.start,
-        end: event.end,
-        type: "background",
-        className: `${baseClassName} timeline-item-background`,
-        title: ""
-      });
-
-      items.push({
-        id: labelId,
-        group: event.group,
-        content: buildLabelMarkup(event),
-        subgroup: event.category,
-        start: event.start,
-        type: "point",
-        className: `${baseClassName} timeline-item--external-label timeline-item--external-point`,
-        title: ""
-      });
-
-      itemToEventId[bandId] = event.id;
-      itemToEventId[labelId] = event.id;
-      itemIds.push(bandId, labelId);
-    } else {
-      items.push({
-        id: event.id,
-        group: event.group,
-        content: buildLabelMarkup(event),
-        subgroup: event.category,
-        start: event.start,
-        end: event.end,
-        type: event.type,
-        className: getItemClassName(event, baseClassName),
-        title: ""
-      });
-
-      itemToEventId[event.id] = event.id;
-      itemIds.push(event.id);
-    }
-
-    eventToItemIds[event.id] = itemIds;
-  }
-
-  return { eventToItemIds, itemToEventId, items };
 }
 
 export const TimelineBlock = memo(function TimelineBlock({
@@ -261,7 +124,6 @@ export const TimelineBlock = memo(function TimelineBlock({
   const surfaceFrameRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<TimelineApi | null>(null);
-  const datasetConstructorRef = useRef<DataSetConstructor | null>(null);
   const eventItemMapRef = useRef<Record<string, string[]>>({});
   const itemEventMapRef = useRef<Record<string, string>>({});
   const onSelectRef = useRef(onSelect);
@@ -469,8 +331,7 @@ export const TimelineBlock = memo(function TimelineBlock({
         return;
       }
 
-      datasetConstructorRef.current = DataSet as DataSetConstructor;
-      const builtData = buildTimelineItems(events);
+      const builtData = buildTimelineItems(events, categories);
       eventItemMapRef.current = builtData.eventToItemIds;
       itemEventMapRef.current = builtData.itemToEventId;
 
@@ -520,9 +381,6 @@ export const TimelineBlock = memo(function TimelineBlock({
         window.requestAnimationFrame(() => {
           timeline.setSelection([], { animation: false });
 
-          if (document.activeElement instanceof HTMLElement) {
-            document.activeElement.blur();
-          }
         });
       });
 
@@ -689,21 +547,6 @@ export const TimelineBlock = memo(function TimelineBlock({
     };
   }, [categories, events, fullRangeMs, groups, minimumVisibleMs, onSelect, rangeEnd, rangeStart, rangeStartMs, relatedEventMap]);
 
-  useEffect(() => {
-    if (!timelineRef.current || !datasetConstructorRef.current) {
-      return;
-    }
-
-    const builtData = buildTimelineItems(events);
-    eventItemMapRef.current = builtData.eventToItemIds;
-    itemEventMapRef.current = builtData.itemToEventId;
-    const DataSet = datasetConstructorRef.current;
-    timelineRef.current.setItems(new DataSet(builtData.items));
-    clearSemanticHighlights();
-    hideTooltip();
-    window.requestAnimationFrame(decorateInteractiveItems);
-  }, [events]);
-
   function handleWindowPositionChange(nextValue: number) {
     if (!timelineRef.current) {
       return;
@@ -728,6 +571,16 @@ export const TimelineBlock = memo(function TimelineBlock({
     });
   }
 
+  function handleZoom(factor: number) {
+    const timeline = timelineRef.current;
+    if (!timeline) return;
+    const { start, end } = currentWindowRef.current;
+    const span = Math.min(fullRangeMs, Math.max(minimumVisibleMs, (end.getTime() - start.getTime()) * factor));
+    const center = (start.getTime() + end.getTime()) / 2;
+    const nextStart = Math.max(rangeStartMs, Math.min(rangeEndMs - span, center - span / 2));
+    timeline.setWindow(new Date(nextStart), new Date(nextStart + span), { animation: false });
+  }
+
   const tooltipEvent = tooltip ? eventsById[tooltip.eventId] : null;
   const tooltipCategory = tooltipEvent
     ? categories.find((item) => item.id === tooltipEvent.category)
@@ -738,7 +591,7 @@ export const TimelineBlock = memo(function TimelineBlock({
     <div className="chronovis-block">
       <div className="chronovis-block__header">
         <div>
-          <p className="chronovis-block__eyebrow">{title}</p>
+          <h2 className="chronovis-block__eyebrow">{title}</h2>
           <p className="chronovis-block__description">{description}</p>
         </div>
       </div>
@@ -749,28 +602,15 @@ export const TimelineBlock = memo(function TimelineBlock({
         </div>
       ) : null}
 
-      <div className="chronovis-block__window-panel">
-        <div className="chronovis-block__window-headings">
-          <span>Izquierda</span>
-          <span>Desplazamiento temporal</span>
-          <span>Derecha</span>
-        </div>
-        <input
-          type="range"
-          min={0}
-          max={1000}
-          step={1}
-          value={windowPositionValue}
-          onChange={(event) => handleWindowPositionChange(Number(event.target.value))}
-          className="chronovis-block__window-slider"
-          aria-label={`Desplazamiento temporal de ${title}`}
-        />
-        <div className="chronovis-block__window-labels">
-          <span>{windowLabel.start}</span>
-          <span>Ventana visible</span>
-          <span>{windowLabel.end}</span>
-        </div>
-      </div>
+      <TimelineWindowControls
+        title={title}
+        position={windowPositionValue}
+        start={windowLabel.start}
+        end={windowLabel.end}
+        onPositionChange={handleWindowPositionChange}
+        onZoom={handleZoom}
+        onReset={() => timelineRef.current?.setWindow(rangeStart, rangeEnd, { animation: false })}
+      />
 
       <div className="chronovis-block__canvas-scroll">
         <div ref={surfaceFrameRef} className="chronovis-block__canvas-frame">

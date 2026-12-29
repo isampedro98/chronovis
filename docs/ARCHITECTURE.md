@@ -1,0 +1,31 @@
+# Architecture
+
+## Dependency direction
+
+```text
+Next.js demo (src)
+  -> public Chronovis types and components
+     -> TimelineExplorer / TimelineEventList / TimelineModal / TimelineLegend
+     -> TimelineBlock + TimelineWindowControls
+        -> items / labels / dates / periods / search helpers
+        -> vis-data + vis-timeline (client-only runtime)
+```
+
+No imports from the kit back into the demo. The demo owns period titles, historical labels and citations. Each package layer has distinct responsibilities; the renderer adapts domain items into vis records and maps synthetic context-band IDs back to domain IDs.
+
+`ComparativeTimeline` owns selection, filters, view type and tabs. Filtering changes the visible event set, while the event modal and bibliography resolve against the full dataset. `TimelineBlock` owns the underlying timeline instance and current window. Zoom is constrained by period limits.
+
+## CSS
+
+The `base.css` entry point imports scoped tokens, layout, canvas overrides, details and explorer styles. Category colors are passed in hexadecimal form to the renderer. Editorial hero styling stays in the demo. Do not add dataset identifiers to kit styles.
+
+## Distribution
+
+The demo resolves source through tsconfig aliases for fast iteration. The npm package uses compiled CommonJS and TypeScript declarations with copied CSS, bin entry and license. The CLI is a dependency-free Node scaffold tool. Publishing is manual, never a side effect of demo deploy.
+
+## Next steps
+
+- Extract timeline lifecycle and DOM decoration further into hooks, cover resize/zoom and cleanup with browser tests.
+- Improve renderer update strategy so filtering can preserve zoom; current filtered event changes recreate instances.
+- Full localization for dates and labels; dark theme; additional nonhistorical examples.
+- Verify estimated contrast and responsive behavior for more datasets. Add dataset validation and CI coverage for packaged consumer bundlers.

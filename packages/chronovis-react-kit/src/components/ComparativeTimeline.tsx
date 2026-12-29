@@ -2,6 +2,9 @@
 
 import { useMemo, useState } from "react";
 
+import { TimelineExplorer } from "./TimelineExplorer";
+import { TimelineEventList } from "./TimelineEventList";
+import { filterTimelineEvents } from "../lib/search";
 import { intersectsPeriodRange } from "../lib/periods";
 import type {
   TimelineCategory,
@@ -19,7 +22,7 @@ interface ComparativeTimelineSource extends TimelineSource {
   kindLabel?: string;
 }
 
-interface ComparativeTimelineProps {
+export interface ComparativeTimelineProps {
   categories: TimelineCategory[];
   events: TimelineEvent[];
   groups: TimelineGroup[];
@@ -27,6 +30,7 @@ interface ComparativeTimelineProps {
   sources?: TimelineSource[];
   sourceKindLabels?: Record<string, string>;
   showLegend?: boolean;
+  showExplorer?: boolean;
   showBibliography?: boolean;
   timelineTabLabel?: string;
   bibliographyTabLabel?: string;
@@ -42,12 +46,23 @@ export function ComparativeTimeline({
   sources = [],
   sourceKindLabels,
   showLegend = true,
+  showExplorer = true,
   showBibliography = true,
   timelineTabLabel = "Visualización",
   bibliographyTabLabel = "Bibliografía"
 }: ComparativeTimelineProps) {
   const [activeTab, setActiveTab] = useState<"timeline" | "bibliography">("timeline");
   const [selectedEventId, setSelectedEventId] = useState<string | null>(null);
+
+  const [query, setQuery] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("");
+  const [periodFilter, setPeriodFilter] = useState("");
+  const [view, setView] = useState<"timeline" | "list">("timeline");
+  const filterPeriod = periods.find(period => period.id === periodFilter);
+  const filteredEvents = useMemo(
+    () => showExplorer ? filterTimelineEvents(events, query, categoryFilter, filterPeriod) : events,
+    [events, query, categoryFilter, filterPeriod, showExplorer]
+  );
 
   const eventsById = useMemo(
     () => Object.fromEntries(events.map((event) => [event.id, event])) as Record<string, TimelineEvent>,
@@ -60,13 +75,13 @@ export function ComparativeTimeline({
 
   const periodsWithEvents = useMemo(
     () =>
-      periods.map((period) => ({
+      periods.filter(period => !showExplorer || !periodFilter || period.id === periodFilter).map((period) => ({
         ...period,
-        events: events.filter((event) =>
+        events: filteredEvents.filter((event) =>
           intersectsPeriodRange(event.start, event.end, period.rangeStart, period.rangeEnd)
         )
       })),
-    [events, periods]
+    [filteredEvents, periods, periodFilter, showExplorer]
   );
 
   const bibliographyEntries = useMemo(() => {
@@ -132,6 +147,7 @@ export function ComparativeTimeline({
           <div className="chronovis-tabs">
             <button
               type="button"
+              aria-pressed={activeTab === "timeline"}
               onClick={() => setActiveTab("timeline")}
               className={`chronovis-tab ${
                 activeTab === "timeline" ? "chronovis-tab--active" : ""
@@ -141,6 +157,7 @@ export function ComparativeTimeline({
             </button>
             <button
               type="button"
+              aria-pressed={activeTab === "bibliography"}
               onClick={() => {
                 setActiveTab("bibliography");
                 setSelectedEventId(null);
@@ -157,7 +174,15 @@ export function ComparativeTimeline({
 
       {!showBibliography || activeTab === "timeline" ? (
         <>
-          {periodsWithEvents.map((period) => (
+          {showExplorer && <TimelineExplorer
+            categories={categories} periods={periods} query={query} category={categoryFilter}
+            period={periodFilter} view={view} count={filteredEvents.length}
+            onQuery={setQuery} onCategory={setCategoryFilter} onPeriod={setPeriodFilter} onView={setView}
+            onReset={() => { setQuery(""); setCategoryFilter(""); setPeriodFilter(""); }}
+          />}
+          {filteredEvents.length === 0 ? <p className="chronovis-empty" role="status">No hay eventos para estos filtros.</p>
+            : showExplorer && view === "list" ? <TimelineEventList events={filteredEvents} categories={categories} onSelect={setSelectedEventId} />
+            : periodsWithEvents.filter(period => period.events.length > 0).map((period) => (
             <TimelineBlock
               key={period.id}
               categories={categories}
@@ -172,7 +197,7 @@ export function ComparativeTimeline({
             />
           ))}
 
-          {showLegend ? <TimelineLegend categories={categories} /> : null}
+          {showLegend ? <TimelineLegend categories={categories} groups={groups} /> : null}
         </>
       ) : (
         <SourcesBibliography entries={bibliographyEntries} />
