@@ -51,3 +51,24 @@
 }
 
 .chronovis-tab--active:hover { color: var(--chronovis-canvas, #fff); border-color: var(--chronovis-ink, #20323b); }
+
+.chronovis-density-notice, .chronovis-list-pagination {
+  border: 1px solid var(--chronovis-border, #dedbd3);
+  border-radius: .7rem;
+  background: var(--chronovis-canvas, #fff);
+  color: var(--chronovis-ink, #20323b);
+  padding: .8rem 1rem;
+  margin-bottom: .75rem;
+  font-size: .875rem;
+}
+.chronovis-density-notice ul { display: flex; flex-wrap: wrap; gap: .3rem 1rem; list-style: none; padding: 0; margin: .55rem 0; }
+.chronovis-list-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .5rem; }
+.chronovis-list-pagination > div { display: flex; gap: .4rem; }
+.chronovis-list-pagination button, .chronovis-density-notice button {
+  border: 1px solid var(--chronovis-border, #dedbd3);
+  background: var(--chronovis-surface, #fcfaf6);
+  color: var(--chronovis-ink, #20323b);
+  padding: .4rem .75rem;
+  border-radius: .4rem;
+}
+.chronovis-list-pagination button:disabled { opacity: .45; cursor: default; }

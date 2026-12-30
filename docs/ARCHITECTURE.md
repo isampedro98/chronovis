@@ -26,6 +26,6 @@ The demo resolves source through tsconfig aliases for fast iteration. The npm pa
 ## Next steps
 
 - Extract timeline lifecycle and DOM decoration further into hooks, cover resize/zoom and cleanup with browser tests.
-- Improve renderer update strategy so filtering can preserve zoom; current filtered event changes recreate instances.
+- Filtering now updates the existing timeline dataset when its period remains mounted; preserve zoom across temporary period unmounts as a possible follow-up. Dense windows use explicit group counts until narrowed; lists page all matches.
 - Extend localization beyond the built-in EN/ES strings and axis languages; additional nonhistorical examples.
 - Verify estimated contrast and responsive behavior for more datasets. Semantic dataset validation now runs against the demo in CI; add CI coverage for packaged consumer bundlers.

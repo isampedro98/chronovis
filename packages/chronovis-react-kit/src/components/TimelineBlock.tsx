@@ -2,7 +2,8 @@
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
-import { buildTimelineItems } from "../lib/items";
+import { buildTimelineItems, type TimelineItemRecord } from "../lib/items";
+import { buildWindowEventIndex, planTimelineWindow, normalizePositiveLimit, DEFAULT_VISIBLE_EVENT_LIMIT } from "../lib/window";
 import { buildRelatedEventMap } from "../lib/relations";
 import { TimelineWindowControls } from "./TimelineWindowControls";
 import { useTimelineLocale } from "./TimelineLocaleProvider";
@@ -21,6 +22,8 @@ interface TimelineBlockProps {
   rangeEnd: string;
   contextNote?: string;
   onSelect: (eventId: string | null) => void;
+  maxVisibleEvents?: number;
+  onOpenList?: () => void;
 }
 
 interface TimelineEventProperties {
@@ -63,7 +66,7 @@ interface TooltipState {
 }
 
 const DAY_IN_MS = 1000 * 60 * 60 * 24;
-const YEAR_IN_MS = DAY_IN_MS * 365.25;
+const EMPTY_EVENTS: TimelineEvent[] = [];
 const TOOLTIP_WIDTH_PX = 290;
 const TOOLTIP_SUMMARY_MAX_LENGTH = 128;
 
@@ -116,13 +119,14 @@ export const TimelineBlock = memo(function TimelineBlock({
   rangeStart,
   rangeEnd,
   contextNote,
-  onSelect
+  onSelect, maxVisibleEvents, onOpenList
 }: TimelineBlockProps) {
   const { locale, messages } = useTimelineLocale();
   const windowFormatter = useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }), [locale]);
   const surfaceFrameRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<TimelineApi | null>(null);
+  const datasetFactoryRef = useRef<((items: TimelineItemRecord[]) => unknown) | null>(null);
   const eventItemMapRef = useRef<Record<string, string[]>>({});
   const itemEventMapRef = useRef<Record<string, string>>({});
   const onSelectRef = useRef(onSelect);
@@ -131,6 +135,7 @@ export const TimelineBlock = memo(function TimelineBlock({
     start: new Date(rangeStart),
     end: new Date(rangeEnd)
   });
+  const [windowBounds, setWindowBounds] = useState(() => ({ start: Date.parse(rangeStart), end: Date.parse(rangeEnd) }));
   const [windowPositionValue, setWindowPositionValue] = useState(0);
   const [windowLabel, setWindowLabel] = useState({
     start: windowFormatter.format(new Date(rangeStart)),
@@ -141,15 +146,20 @@ export const TimelineBlock = memo(function TimelineBlock({
   const rangeStartMs = useMemo(() => new Date(rangeStart).getTime(), [rangeStart]);
   const rangeEndMs = useMemo(() => new Date(rangeEnd).getTime(), [rangeEnd]);
   const fullRangeMs = useMemo(() => rangeEndMs - rangeStartMs, [rangeEndMs, rangeStartMs]);
-  const minimumVisibleMs = useMemo(
-    () => Math.min(fullRangeMs, Math.max(YEAR_IN_MS, fullRangeMs * 0.08)),
-    [fullRangeMs]
-  );
+  const minimumVisibleMs = Math.min(fullRangeMs, DAY_IN_MS);
+  const limit = normalizePositiveLimit(maxVisibleEvents, DEFAULT_VISIBLE_EVENT_LIMIT);
+  const eventIndex = useMemo(() => buildWindowEventIndex(events), [events]);
+  const windowPlan = useMemo(() => planTimelineWindow(eventIndex, windowBounds.start, windowBounds.end, limit), [eventIndex, windowBounds, limit]);
+  // Small datasets retain all items so panning behaves exactly as before.
+  const renderEvents = events.length <= limit ? events : windowPlan.dense ? EMPTY_EVENTS : windowPlan.events;
+  const builtData = useMemo(() => buildTimelineItems(renderEvents, categories), [renderEvents, categories]);
+  const builtDataRef = useRef(builtData);
   const eventsById = useMemo(
     () => Object.fromEntries(events.map((event) => [event.id, event])) as Record<string, TimelineEvent>,
     [events]
   );
   const relatedEventMap = useMemo(() => buildRelatedEventMap(events), [events]);
+  const relatedEventMapRef = useRef(relatedEventMap);
 
   useEffect(() => {
     onSelectRef.current = onSelect;
@@ -157,7 +167,22 @@ export const TimelineBlock = memo(function TimelineBlock({
 
   useEffect(() => {
     eventsByIdRef.current = eventsById;
-  }, [eventsById]);
+    relatedEventMapRef.current = relatedEventMap;
+  }, [eventsById, relatedEventMap]);
+
+  // Update the renderer data without replacing its instance or current window.
+  useEffect(() => {
+    builtDataRef.current = builtData;
+    eventItemMapRef.current = builtData.eventToItemIds;
+    itemEventMapRef.current = builtData.itemToEventId;
+    const timeline = timelineRef.current;
+    const createDataset = datasetFactoryRef.current;
+    if (!timeline || !createDataset) return;
+    clearSemanticHighlights();
+    hideTooltip();
+    timeline.setItems(createDataset(builtData.items));
+    requestAnimationFrame(() => { if (timelineRef.current === timeline) decorateInteractiveItems(); });
+  }, [builtData]);
 
   function hideTooltip() {
     setTooltip(null);
@@ -234,7 +259,7 @@ export const TimelineBlock = memo(function TimelineBlock({
       setVisualHighlightState(itemId, "timeline-hover-source");
     });
 
-    for (const relatedEventId of relatedEventMap.get(eventId) ?? []) {
+    for (const relatedEventId of relatedEventMapRef.current.get(eventId) ?? []) {
       for (const itemId of eventItemMapRef.current[relatedEventId] ?? []) {
         setVisualHighlightState(itemId, "timeline-hover-related");
       }
@@ -307,13 +332,14 @@ export const TimelineBlock = memo(function TimelineBlock({
         return;
       }
 
-      const builtData = buildTimelineItems(events, categories);
-      eventItemMapRef.current = builtData.eventToItemIds;
-      itemEventMapRef.current = builtData.itemToEventId;
+      const currentData = builtDataRef.current;
+      eventItemMapRef.current = currentData.eventToItemIds;
+      itemEventMapRef.current = currentData.itemToEventId;
+      datasetFactoryRef.current = items => new DataSet(items);
 
       const timeline = new Timeline(
         containerRef.current,
-        new DataSet(builtData.items),
+        new DataSet(currentData.items),
         groups,
         {
           editable: false,
@@ -398,6 +424,7 @@ export const TimelineBlock = memo(function TimelineBlock({
 
           const currentStartMs = currentWindowRef.current.start.getTime();
           const currentEndMs = currentWindowRef.current.end.getTime();
+          setWindowBounds(previous => previous.start === currentStartMs && previous.end === currentEndMs ? previous : { start: currentStartMs, end: currentEndMs });
           const visibleSpanMs = currentEndMs - currentStartMs;
           const availableTravelMs = Math.max(0, fullRangeMs - visibleSpanMs);
 
@@ -424,6 +451,7 @@ export const TimelineBlock = memo(function TimelineBlock({
         start: new Date(rangeStart),
         end: new Date(rangeEnd)
       };
+      setWindowBounds(previous => previous.start === rangeStartMs && previous.end === rangeEndMs ? previous : { start: rangeStartMs, end: rangeEndMs });
       setWindowPositionValue(0);
       setWindowLabel({
         start: windowFormatter.format(new Date(rangeStart)),
@@ -521,8 +549,9 @@ export const TimelineBlock = memo(function TimelineBlock({
       hideTooltip();
       timelineRef.current?.destroy();
       timelineRef.current = null;
+      datasetFactoryRef.current = null;
     };
-  }, [categories, events, fullRangeMs, groups, minimumVisibleMs, rangeEnd, rangeStart, rangeStartMs, relatedEventMap, locale, messages, windowFormatter]);
+  }, [categories, fullRangeMs, groups, minimumVisibleMs, rangeEnd, rangeStart, rangeStartMs, rangeEndMs, locale, messages, windowFormatter]);
 
   function handleWindowPositionChange(nextValue: number) {
     if (!timelineRef.current) {
@@ -588,6 +617,13 @@ export const TimelineBlock = memo(function TimelineBlock({
         onZoom={handleZoom}
         onReset={() => timelineRef.current?.setWindow(rangeStart, rangeEnd, { animation: false })}
       />
+
+      {windowPlan.dense ? <div className="chronovis-density-notice" role="status" data-chronovis-density="summary">
+        <p><strong>{new Intl.NumberFormat(locale).format(windowPlan.visibleCount)} {messages.windowEvents}</strong></p>
+        <p>{messages.denseWindow}</p>
+        <ul>{groups.filter(group => windowPlan.countsByGroup.has(group.id)).map(group => <li key={group.id}>{group.content}: {new Intl.NumberFormat(locale).format(windowPlan.countsByGroup.get(group.id)!)}</li>)}</ul>
+        {onOpenList && <button type="button" onClick={onOpenList}>{messages.list}</button>}
+      </div> : windowPlan.visibleCount === 0 ? <p className="chronovis-density-notice" role="status">{messages.emptyWindow}</p> : null}
 
       <div className="chronovis-block__canvas-scroll">
         <div ref={surfaceFrameRef} className="chronovis-block__canvas-frame">

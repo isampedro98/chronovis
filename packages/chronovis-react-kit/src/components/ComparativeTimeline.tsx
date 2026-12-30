@@ -49,6 +49,10 @@ export interface ComparativeTimelineProps {
   onFiltersChange?: (filters: TimelineFilters) => void;
   onViewChange?: (view: TimelineView) => void;
   onTabChange?: (tab: TimelineTab) => void;
+  /** Maximum individual events drawn in one period/window (default 300). */
+  maxVisibleEvents?: number;
+  /** Number of events per accessible list page (default 100). */
+  listPageSize?: number;
   showEventDetails?: boolean;
   renderEventDetails?: (context: TimelineDetailContext) => ReactNode;
 }
@@ -77,7 +81,7 @@ function ComparativeTimelineContent({
   defaultSelectedEventId = null,
   defaultView = "timeline",
   onEventSelect, onFiltersChange, onViewChange, onTabChange,
-  showEventDetails = true, renderEventDetails
+  maxVisibleEvents, listPageSize, showEventDetails = true, renderEventDetails
 }: ComparativeTimelineProps) {
   const { locale, messages } = useTimelineLocale();
   const [activeTab, setActiveTab] = useState<TimelineTab>("timeline");
@@ -229,7 +233,7 @@ function ComparativeTimelineContent({
             onReset={() => updateFilters({ query: "", category: "", period: "" })}
           />}
           {filteredEvents.length === 0 ? <p className="chronovis-empty" role="status">{messages.noEvents}</p>
-            : showExplorer && view === "list" ? <TimelineEventList events={filteredEvents} categories={categories} onSelect={handleSelect} />
+            : showExplorer && view === "list" ? <TimelineEventList events={filteredEvents} categories={categories} onSelect={handleSelect} pageSize={listPageSize} />
             : periodsWithEvents.filter(period => period.events.length > 0).map((period) => (
             <TimelineBlock
               key={period.id}
@@ -242,6 +246,8 @@ function ComparativeTimelineContent({
               rangeEnd={period.rangeEnd}
               contextNote={period.contextNote}
               onSelect={handleSelect}
+              maxVisibleEvents={maxVisibleEvents}
+              onOpenList={showExplorer ? () => updateView("list") : undefined}
             />
           ))}
 
