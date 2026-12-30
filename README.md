@@ -18,7 +18,7 @@ npm run pack:kit
 npm run benchmark:kit
 ```
 
-Open http://localhost:3000. The demo uses Next.js App Router, React, TypeScript, Tailwind and vis-timeline. It has no backend or authentication. Interactive timelines initialize on the client. Open [/playground](https://isampedro98.github.io/tech-advancements-timeline/playground) after deployment (or locally at /playground) to configure two fictional example datasets, theme, locale, bar style and legend, and copy generated React code.
+Open http://localhost:3000. The demo uses Next.js App Router, React, TypeScript, Tailwind and vis-timeline. It has no backend or authentication. Interactive timelines initialize on the client. Open [/playground](https://isampedro98.github.io/tech-advancements-timeline/playground) after deployment (or locally at /playground) to edit or import JSON/CSV datasets, configure their appearance, export local files and copy generated React code. See [data interchange](docs/DATA_INTERCHANGE.md).
 
 ## Repository
 
@@ -39,8 +39,8 @@ Each event requires a unique ID, title, group/category, point or range type, ISO
 
 ## Version status
 
-- Demo: **0.4.0-beta.1**
-- Kit: **0.4.0-beta.1**, package candidate; not published to npm yet.
+- Demo: **0.4.0-beta.2**
+- Kit: **0.4.0-beta.2**, package candidate; not published to npm yet.
 
 The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. First npm publication is reserved for **1.0.0**. See [release checklist](docs/RELEASING.md) and [performance measurements](docs/PERFORMANCE.md).
 

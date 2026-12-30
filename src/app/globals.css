@@ -60,3 +60,17 @@ body { background: #eeece5; color: #1d2b31; font-family: "IBM Plex Sans", "Segoe
   .playground-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .playground-settings h2 { grid-column: 1/-1; }
 }
+
+.playground-workspace { display: grid; gap: 1.25rem; min-width: 0; }
+.playground-editor { background: #fcfaf6; border: 1px solid #dedbd3; border-radius: 1rem; display: grid; gap: .75rem; padding: 1.25rem; min-width: 0; }
+.playground-format, .playground-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.playground-editor button { border: 1px solid #cbc9c1; border-radius: .5rem; background: white; min-height: 44px; padding: .5rem .8rem; font-size: .85rem; font-weight: 600; }
+.playground-editor button[aria-pressed="true"], .playground-editor button.playground-primary { color: white; background: #215d63; border-color: #215d63; }
+.playground-editor button:disabled { opacity: .45; cursor: not-allowed; }
+.playground-help, .playground-status { color: #52636b; font-size: .85rem; line-height: 1.5; }
+.playground-editor textarea { width: 100%; min-width: 0; min-height: 230px; resize: vertical; border: 1px solid #cbc9c1; border-radius: .5rem; padding: .8rem; font: .8rem/1.5 ui-monospace, monospace; background: #fff; color: #20323b; white-space: pre; overflow: auto; }
+.playground-errors { color: #8b2525; background: #fff0ef; border: 1px solid #e7c6c3; border-radius: .5rem; padding: .8rem 1.6rem; list-style: disc; font-size: .85rem; max-height: 12rem; overflow: auto; overflow-wrap: anywhere; }
+.playground-export { border-top: 1px solid #dedbd3; padding-top: .8rem; display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .5rem; }
+.playground-preview-heading { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
+.playground-preview-heading span { font-size: .85rem; color: #52636b; }
+@media (max-width: 760px) { .playground-editor { padding: .9rem; } .playground-settings > p { grid-column: 1 / -1; } }

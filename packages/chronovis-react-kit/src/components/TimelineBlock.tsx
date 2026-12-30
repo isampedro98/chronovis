@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 
-import { buildTimelineItems, type TimelineItemRecord } from "../lib/items";
+import { escapeHtml, buildTimelineItems, type TimelineItemRecord } from "../lib/items";
 import { buildWindowEventIndex, planTimelineWindow, normalizePositiveLimit, DEFAULT_VISIBLE_EVENT_LIMIT } from "../lib/window";
 import { buildRelatedEventMap } from "../lib/relations";
 import { TimelineCanvasScroller } from "./TimelineCanvasScroller";
@@ -340,7 +340,7 @@ export const TimelineBlock = memo(function TimelineBlock({
       const timeline = new Timeline(
         containerRef.current,
         new DataSet(currentData.items),
-        groups,
+        groups.map(group => ({ ...group, content: escapeHtml(group.content) })),
         {
           editable: false,
           locale: locale.startsWith("es") ? "es" : "en",
