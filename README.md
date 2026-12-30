@@ -1,6 +1,6 @@
 # Chronovis — Guerra y tecnología
 
-[Demo pública](https://isampedro98.github.io/tech-advancements-timeline/) · [Documentación del kit](packages/chronovis-react-kit/README.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Releases](docs/RELEASING.md)
+[Demo pública](https://isampedro98.github.io/chronovis/) · [Documentación del kit](packages/chronovis-react-kit/README.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Releases](docs/RELEASING.md)
 
 Visualización comparativa de conflictos geopolíticos y avances científicos y tecnológicos entre 1914 y 2026. Comparte un eje temporal para explorar asociaciones, no para establecer causalidad automática.
 
