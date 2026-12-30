@@ -1,5 +1,10 @@
 # Changelog
 
+## Demo 0.4.0-beta.1 / Kit 0.4.0-beta.1
+
+- Synchronized horizontal canvas slider when the canvas overflows, independently of the temporal zoom/pan controls. Larger touch targets and configurable minimum canvas width.
+- Start developer playground with two fictional datasets, live theme/locale/bar style/legend controls and generated React code. JSON import and further examples remain future work.
+
 ## Demo 0.3.0-beta.4 / Kit 0.3.0-beta.4
 
 - Window-aware renderer with explicit density summaries above the configurable event limit; preserve overlapping ranges and exact counts.

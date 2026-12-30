@@ -20,3 +20,11 @@ if (issues.length) {
   console.error(JSON.stringify(issues,null,2));
   process.exitCode = 1;
 } else console.log(`Demo dataset valid: ${events.length} events, ${sources.length} sources.`);
+
+for (const [name, dataset] of Object.entries(loadData("src/components/playground-data.ts"))) {
+  const sampleIssues = validateTimelineDataset(dataset);
+  if (sampleIssues.length) {
+    console.error(name, sampleIssues);
+    process.exitCode = 1;
+  } else console.log(`Playground dataset valid: ${name} (${dataset.events.length} events).`);
+}

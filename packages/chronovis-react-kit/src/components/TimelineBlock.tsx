@@ -5,6 +5,7 @@ import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { buildTimelineItems, type TimelineItemRecord } from "../lib/items";
 import { buildWindowEventIndex, planTimelineWindow, normalizePositiveLimit, DEFAULT_VISIBLE_EVENT_LIMIT } from "../lib/window";
 import { buildRelatedEventMap } from "../lib/relations";
+import { TimelineCanvasScroller } from "./TimelineCanvasScroller";
 import { TimelineWindowControls } from "./TimelineWindowControls";
 import { useTimelineLocale } from "./TimelineLocaleProvider";
 import type { TimelineMessages } from "../lib/locale";
@@ -123,7 +124,6 @@ export const TimelineBlock = memo(function TimelineBlock({
 }: TimelineBlockProps) {
   const { locale, messages } = useTimelineLocale();
   const windowFormatter = useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }), [locale]);
-  const surfaceFrameRef = useRef<HTMLDivElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const timelineRef = useRef<TimelineApi | null>(null);
   const datasetFactoryRef = useRef<((items: TimelineItemRecord[]) => unknown) | null>(null);
@@ -625,8 +625,8 @@ export const TimelineBlock = memo(function TimelineBlock({
         {onOpenList && <button type="button" onClick={onOpenList}>{messages.list}</button>}
       </div> : windowPlan.visibleCount === 0 ? <p className="chronovis-density-notice" role="status">{messages.emptyWindow}</p> : null}
 
-      <div className="chronovis-block__canvas-scroll">
-        <div ref={surfaceFrameRef} className="chronovis-block__canvas-frame">
+      <TimelineCanvasScroller title={title}>
+        <div className="chronovis-block__canvas-frame">
           <div
             ref={containerRef}
             className="timeline-surface chronovis-block__canvas"
@@ -658,7 +658,7 @@ export const TimelineBlock = memo(function TimelineBlock({
             </div>
           ) : null}
         </div>
-      </div>
+      </TimelineCanvasScroller>
     </div>
   );
 });
