@@ -1,5 +1,11 @@
 # Changelog
 
+## Demo 0.3.0-beta.4 / Kit 0.3.0-beta.4
+
+- Window-aware renderer with explicit density summaries above the configurable event limit; preserve overlapping ranges and exact counts.
+- Reuse timeline instances for filtering; keep zoom on mounted periods.
+- Accessible paginated event list and narrower zoom limits for dense data.
+
 ## Demo 0.3.0-beta.3 / Kit 0.3.0-beta.3
 
 - Let the timeline canvas follow the renderer’s track height instead of reserving a fixed 500px per period. Keep a configurable minimum height.

@@ -68,3 +68,48 @@ stacking expensive even after kit CPU optimizations. Next: window-aware
 item limiting/virtualization, preserve overview counts and related links,
 profile layout/stacking and list virtualization. Do not claim support for
 10,000 simultaneously visible events until measured.
+
+## 0.3.0-beta.4 — window-aware density summaries and paginated lists
+
+Same Vite 7.3.8 / React 19.2.6 / vis-timeline 7.7.4 fixture, Chromium, Node 24.24.0,
+Linux x64; three trials per case in the same environment on 2026-12-30. Baseline
+is the packed beta.2 (pre-adaptive-height) and candidate is beta.4. Runs were
+sequential rather than interleaved, so timings remain exploratory. Old 10,000-event
+canvas was not retried because the previous benchmark timed out; no baseline
+number is asserted for it.
+
+| Events | View | Old mount ms | New mount ms | Old DOM nodes | New DOM nodes | New mode |
+|---:|---|---:|---:|---:|---:|---|
+| 100 | list | 331.4 | 200.4 | 1,335 | 1,335 | individual |
+| 100 | timeline | 481.1 | 529.2 | 1,463 | 1,463 | individual |
+| 1,000 | list | 799.3 | 174.8 | 12,135 | 1,353 | paginated |
+| 1,000 | timeline | 2630.2 | 336.5 | 12,038 | 311 | summary |
+| 10,000 | list | 2705.1 | 206.7 | 120,135 | 1,353 | paginated |
+| 10,000 | timeline | not measured | 248.1 | — | 311 | summary |
+
+| Events | View | Old search ms | New search ms | Old used JS heap MiB | New used JS heap MiB |
+|---:|---|---:|---:|---:|---:|
+| 100 | list | 146.4 | 93.7 | 2.65 | 2.66 |
+| 100 | timeline | 98.3 | 129.1 | 5.24 | 5.25 |
+| 1,000 | list | 182.7 | 87.6 | 4.72 | 2.98 |
+| 1,000 | timeline | 575.1 | 100.7 | 9.10 | 4.94 |
+| 10,000 | list | 615.6 | 134.6 | 24.59 | 5.81 |
+| 10,000 | timeline | — | 114.6 | — | 8.88 |
+
+The list now mounts no more than 100 rows by default, with all matches accessible
+by paging and searching. At 10,000 events the measured list had 98.9% fewer DOM
+nodes and 76.4% less used JS heap. Timeline mode draws at most 300 events per
+period/window by default. Above that density the count by track is shown explicitly,
+the timeline axis remains usable, and users can zoom, pan, filter or open the list.
+This changes the rendering workload, **not** the speed of drawing 10,000 individual
+events. In the 10,000-event fixture, zooming seven times reached a window with
+individual items (132 rendered vis-item elements, including marker nodes).
+If events coincide too densely even at minimum zoom, use filters or the list.
+The event limit and page size can be configured; large limits may be slow.
+
+A real demo smoke test verified the same renderer DOM instance and window
+dates survive a filter with the period still mounted. Periods that unmount
+(e.g., no matches or a view switch) reset when remounted. The 100-event canvas
+measurement was slightly slower, and we make no claim of a small-dataset
+speedup. The comparison measures observable DOM mount and search, not complete
+network load or native/GPU memory.

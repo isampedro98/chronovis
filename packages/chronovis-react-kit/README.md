@@ -2,7 +2,7 @@
 
 React toolkit for comparative historical and editorial timelines. Supports arbitrary tracks and categories, point/range events, contextual bands, zoom, search, filters, list view, details and source bibliography.
 
-**Status:** 0.3.0-beta.3 development candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
+**Status:** 0.3.0-beta.4 development candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
 
 ## Install after the first stable npm release (1.0.0)
 
@@ -20,7 +20,7 @@ npm ci
 npm run build:kit
 npm pack ./packages/chronovis-react-kit
 # in an existing React application:
-npm install /path/to/chronovis-react-kit-0.3.0-beta.3.tgz vis-timeline
+npm install /path/to/chronovis-react-kit-0.3.0-beta.4.tgz vis-timeline
 ```
 
 ## Quick start
@@ -68,6 +68,7 @@ export default function Example() {
 | `defaultSelectedEventId`, `defaultView` | Initial uncontrolled selection and timeline/list view |
 | `onEventSelect` | Selected event object or null on deselection/dismissal |
 | `onFiltersChange`, `onViewChange`, `onTabChange` | User interaction notifications |
+| `maxVisibleEvents`, `listPageSize` | Individual event limit per window (300) and accessible list page size (100) |
 | `showEventDetails`, `renderEventDetails` | Disable internal dialog or replace its content while retaining accessible header/close button |
 
 Types and utility functions are exported from the package root. Point/range items can override label placement using `labelPlacement: "external"`. Context bands require a valid start/end range. Dates are interpreted in UTC by date formatting helpers; range membership is inclusive. The bibliography covers the full supplied dataset, not just filtered events.
@@ -114,6 +115,10 @@ Select a theme with `theme="light"`, `theme="dark"`, or `theme="system"`. Custom
 ```
 
 The canvas grows and shrinks to the rendered tracks, with a configurable minimum height. Range bars default to a compact, capsule-shaped surface. The height token is a minimum, and text retains its readable size. Canvas category colors are supplied by data, not predefined historical categories. Choose contrasting category foreground/background combinations suitable for your theme. The dense desktop canvas supports horizontal scrolling on small screens; list mode provides an alternative for mobile.
+
+## Large datasets
+
+By default, at most 300 events per period/window are drawn individually. Above the limit the canvas displays an explicit summary with counts by track, and controls can narrow the window down to a day. Events spanning the window remain included. Search/filter results are never truncated; list view pages all matches (100 per page). Filters update the existing renderer when the period stays mounted, preserving its window. Switching views or hiding an entire period remounts it. The thresholds are configurable with `maxVisibleEvents` and `listPageSize`; increasing them can make dense layouts slow.
 
 ## Module formats
 

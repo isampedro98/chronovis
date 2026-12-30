@@ -31,10 +31,11 @@ with sync_playwright() as p:
                 try:
                     page.goto(f"{BASE}/?n={n}&view={view}",wait_until="domcontentloaded",timeout=TIMEOUT)
                     selector = ".chronovis-event-list li" if view == "list" else ".vis-item"
-                    page.wait_for_function("(s) => document.querySelectorAll(s.selector).length >= s.count", arg={"selector":selector,"count":n if view == "list" else 1},timeout=TIMEOUT)
+                    page.wait_for_function("""(s) => s.view === "list" ? document.querySelectorAll(s.selector).length >= Math.min(s.n, 100) : !!document.querySelector(".vis-timeline") && (document.querySelectorAll(s.selector).length > 0 || !!document.querySelector("[data-chronovis-density=summary]"))""", arg={"selector":selector,"n":n,"view":view},timeout=TIMEOUT)
                     ready = two_frames(page)
                     mount = ready - page.evaluate("window.__chronovisMountStart")
                     count = page.locator(selector).count()
+                    mode = "summary" if page.locator("[data-chronovis-density=summary]").count() else ("paginated" if view == "list" and count < n else "individual")
                     cdp = page.context.new_cdp_session(page)
                     cdp.send("HeapProfiler.collectGarbage")
                     heap = cdp.send("Runtime.getHeapUsage")["usedSize"] / (1024*1024)
@@ -52,5 +53,6 @@ with sync_playwright() as p:
                     browser.close()
             summary = {"events":n,"view":view,"samples":len(samples),"requested":SAMPLES}
             if samples:
+                summary["mode"] = mode
                 summary.update({key:round(statistics.median(s[key] for s in samples),2) for key in samples[0]})
             print(json.dumps(summary),flush=True)

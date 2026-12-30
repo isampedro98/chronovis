@@ -147,3 +147,45 @@ test("native ESM and CommonJS expose the same public API and render successfully
   const html = renderToStaticMarkup(React.createElement(esm.ComparativeTimeline, {...baseProps,locale:"en-US"}));
   assert.match(html,/Example release/);
 });
+
+test("window planning faithfully includes overlapping ranges and exact boundaries", () => {
+  const { buildWindowEventIndex, planTimelineWindow } = require("../dist/lib/window");
+  const sample = [
+    {...event,id:"long",start:"1999-01-01",end:"2010-01-01"},
+    {...event,id:"boundary",type:"point",start:"2003-01-01",end:undefined},
+    {...event,id:"outside",type:"point",start:"2005-01-01",end:undefined},
+    {...event,id:"band",renderAsContextBand:true,start:"2000-01-01",end:"2003-01-01"}
+  ];
+  const index = buildWindowEventIndex(sample);
+  const plan = planTimelineWindow(index,Date.parse("2003-01-01"),Date.parse("2004-01-01"),3);
+  assert.equal(plan.dense,false);
+  assert.deepEqual(plan.events.map(e=>e.id),["long","boundary","band"]);
+  assert.equal(plan.visibleCount,3);
+  const dense = planTimelineWindow(index,Date.parse("2003-01-01"),Date.parse("2004-01-01"),2);
+  assert.equal(dense.dense,true);
+  assert.equal(dense.visibleCount,3);
+  assert.deepEqual(dense.events,[]);
+  assert.equal(dense.countsByGroup.get(event.group),3);
+});
+test("dense window becomes individual events when narrowed; counts are exact", () => {
+  const { buildWindowEventIndex, planTimelineWindow } = require("../dist/lib/window");
+  const events = Array.from({length:10000},(_,i)=>({...event,id:String(i),type:"point",start:`${2000+i%50}-01-01`,end:undefined}));
+  const index=buildWindowEventIndex(events);
+  const overview=planTimelineWindow(index,Date.parse("2000"),Date.parse("2050"));
+  assert.equal(overview.visibleCount,10000);
+  assert.equal(overview.dense,true);
+  const detail=planTimelineWindow(index,Date.parse("2000"),Date.parse("2000-12-31"));
+  assert.equal(detail.visibleCount,200);
+  assert.equal(detail.events.length,200);
+  assert.equal(detail.dense,false);
+});
+test("list pagination preserves all events without omissions or duplication", () => {
+  const {getListPage}=require("../dist/lib/window");
+  const ids=Array.from({length:257},(_,i)=>i);
+  const pages=Array.from({length:3},(_,i)=>getListPage(ids,i));
+  assert.equal(pages[0].pageCount,3);
+  assert.deepEqual(pages.flatMap(p=>p.items),ids);
+  assert.equal(getListPage(ids,999).page,2);
+  assert.equal(getListPage(ids,0,0).items.length,100);
+  assert.deepEqual(getListPage([],9).items,[]);
+});

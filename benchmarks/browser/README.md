@@ -8,7 +8,7 @@ another directory, then install the tarball alongside pinned consumer versions:
 npm pack ./packages/chronovis-react-kit
 # In a separate temporary directory containing the fixture:
 npm init -y
-npm install react@19.2.6 react-dom@19.2.6 vis-timeline@7.7.4 vite@7.3.8 /absolute/path/chronovis-react-kit-0.3.0-beta.2.tgz
+npm install react@19.2.6 react-dom@19.2.6 vis-timeline@7.7.4 vite@7.3.8 /absolute/path/chronovis-react-kit-0.3.0-beta.4.tgz
 npx vite build --mode utility
 npx vite build
 npx vite preview --host 127.0.0.1 --port 4173
@@ -35,3 +35,5 @@ updates. Heap is **used JS heap after requested GC**, and DOM node counts includ
 all retained nodes, not total process or GPU memory. Item counts are DOM nodes
 (the renderer may generate multiple per event). Results depend on density,
 machine, viewport (1440×1000), engine and versions.
+
+From beta.4 the default list mounts at most 100 rows and a window above 300 events uses a density summary. The harness reports the mode (individual, paginated, summary) explicitly. Compare mount times together with mode and DOM counts, not as equivalent rendering work. Run `python smoke-window.py` against the beta.4 fixture to verify the overview, zoom-to-detail, reset, list pagination and selection.
