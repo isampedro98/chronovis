@@ -44,3 +44,8 @@ slider on a 390px touch viewport, keyboard endpoints, native scroll sync,
 independent date window, playground settings, and disappearance when the
 canvas fits on desktop. Override `CHRONOVIS_DEMO_URL` for another host or
 GitHub Pages base path.
+
+For the data editor, run `python smoke-editor.py` against the running demo
+(`CHRONOVIS_DEMO_URL` optional). Covers invalid drafts, file imports, actual
+JSON/CSV downloads and reimports, search/details, source links, literal group
+labels and mobile overflow.

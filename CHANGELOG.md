@@ -1,5 +1,10 @@
 # Changelog
 
+## Demo 0.4.0-beta.2 / Kit 0.4.0-beta.2
+
+- Browser-only dataset editor, local JSON/CSV import, validation, explicit apply, export, CSV template and custom previews.
+- Public JSON/CSV interchange helpers, canonical multi-record CSV and simple event CSV inference. Reject unsafe source URLs and render group names as text.
+
 ## Demo 0.4.0-beta.1 / Kit 0.4.0-beta.1
 
 - Synchronized horizontal canvas slider when the canvas overflows, independently of the temporal zoom/pan controls. Larger touch targets and configurable minimum canvas width.

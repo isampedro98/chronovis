@@ -1,6 +1,6 @@
 {
   "name": "chronovis-react-kit",
-  "version": "0.4.0-beta.1",
+  "version": "0.4.0-beta.2",
   "private": false,
   "description": "React toolkit for comparative historical and editorial timelines",
   "sideEffects": [

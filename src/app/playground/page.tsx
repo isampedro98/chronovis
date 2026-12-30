@@ -10,7 +10,7 @@ export default function PlaygroundPage() {
     <header className="atlas-hero p-6 sm:p-10">
       <p className="atlas-kicker">CHRONOVIS / PLAYGROUND</p>
       <h1>Construí tu timeline.</h1>
-      <p className="atlas-intro">Probá distintos datasets de ejemplo y personalizá la visualización. El código React se actualiza con tu configuración.</p>
+      <p className="atlas-intro">Creá tu propia timeline: importá o editá JSON y CSV, ajustá el diseño, visualizá los eventos y descargá el proyecto o su código React.</p>
     </header>
     <TimelinePlayground />
   </main>;

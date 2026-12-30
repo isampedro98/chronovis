@@ -12,3 +12,5 @@ export * from "./lib/search";
 export * from "./lib/locale";
 export * from "./components/TimelineLocaleProvider";
 export * from "./lib/validation";
+
+export * from "./lib/interchange";
