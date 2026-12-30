@@ -7,7 +7,7 @@ export function ProjectIntro() {
     <section className="atlas-hero">
       <div className="atlas-masthead">
         <span>ATLAS / HISTORIA DE LA TECNOLOGÍA</span>
-        <a href="https://github.com/isampedro98/tech-advancements-timeline" target="_blank" rel="noreferrer">Proyecto en GitHub ↗</a>
+        <a href="https://github.com/isampedro98/chronovis" target="_blank" rel="noreferrer">Proyecto en GitHub ↗</a>
       </div>
       <div className="atlas-hero__main">
         <div>

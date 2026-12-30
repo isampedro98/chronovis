@@ -44,12 +44,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/isampedro98/tech-advancements-timeline.git",
+    "url": "git+https://github.com/isampedro98/chronovis.git",
     "directory": "packages/chronovis-react-kit"
   },
-  "homepage": "https://isampedro98.github.io/tech-advancements-timeline/",
+  "homepage": "https://isampedro98.github.io/chronovis/",
   "bugs": {
-    "url": "https://github.com/isampedro98/tech-advancements-timeline/issues"
+    "url": "https://github.com/isampedro98/chronovis/issues"
   },
   "keywords": [
     "react",

@@ -146,4 +146,4 @@ minimum readable chart width. A smaller value may truncate event labels on phone
 
 ### Data interchange
 
-The package exports `parseTimelineDataset`, `importTimelineJson`, `importTimelineCsv`, `exportTimelineJson`, `exportTimelineCsv` and the `EditableTimelineDataset` type. Import results are discriminated by `ok` and contain either a typed dataset or validation issues with paths. JSON retains the complete schema; CSV supports canonical typed record rows and simple event tables. See the [format specification](https://github.com/isampedro98/tech-advancements-timeline/blob/main/docs/DATA_INTERCHANGE.md).
+The package exports `parseTimelineDataset`, `importTimelineJson`, `importTimelineCsv`, `exportTimelineJson`, `exportTimelineCsv` and the `EditableTimelineDataset` type. Import results are discriminated by `ok` and contain either a typed dataset or validation issues with paths. JSON retains the complete schema; CSV supports canonical typed record rows and simple event tables. See the [format specification](https://github.com/isampedro98/chronovis/blob/main/docs/DATA_INTERCHANGE.md).
