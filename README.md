@@ -18,7 +18,7 @@ npm run pack:kit
 npm run benchmark:kit
 ```
 
-Open http://localhost:3000. The demo uses Next.js App Router, React, TypeScript, Tailwind and vis-timeline. It has no backend or authentication. Interactive timelines initialize on the client. Open [/playground](https://isampedro98.github.io/tech-advancements-timeline/playground) after deployment (or locally at /playground) to edit or import JSON/CSV datasets, configure their appearance, export local files and copy generated React code. See [data interchange](docs/DATA_INTERCHANGE.md).
+Open http://localhost:3000. The demo uses Next.js App Router, React, TypeScript, Tailwind and vis-timeline. It has no backend or authentication. Interactive timelines initialize on the client. Open [/playground](https://isampedro98.github.io/chronovis/playground) after deployment (or locally at /playground) to edit or import JSON/CSV datasets, configure their appearance, export local files and copy generated React code. See [data interchange](docs/DATA_INTERCHANGE.md).
 
 ## Repository
 
