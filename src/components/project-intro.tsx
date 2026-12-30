@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { events, categoryMeta } from "@/data/events";
 import { sources } from "@/data/sources";
 
@@ -14,6 +15,7 @@ export function ProjectIntro() {
           <h1>Guerra y<br className="hidden sm:block" /> tecnología</h1>
           <p className="atlas-intro">Dos líneas temporales, un siglo de transformaciones. Explorá la relación entre conflictos geopolíticos y avances científicos sobre un mismo eje cronológico.</p>
           <a className="atlas-cta" href="#explorar">Explorar los eventos ↓</a>
+          <Link className="atlas-cta atlas-cta--secondary" href="/playground">Playground →</Link>
         </div>
         <div className="atlas-hero__data">
           <div><strong>{events.length}</strong><span>Eventos históricos</span></div>

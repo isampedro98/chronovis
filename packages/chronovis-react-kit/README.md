@@ -2,7 +2,7 @@
 
 React toolkit for comparative historical and editorial timelines. Supports arbitrary tracks and categories, point/range events, contextual bands, zoom, search, filters, list view, details and source bibliography.
 
-**Status:** 0.3.0-beta.4 development candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
+**Status:** 0.4.0-beta.1 development candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
 
 ## Install after the first stable npm release (1.0.0)
 
@@ -20,7 +20,7 @@ npm ci
 npm run build:kit
 npm pack ./packages/chronovis-react-kit
 # in an existing React application:
-npm install /path/to/chronovis-react-kit-0.3.0-beta.4.tgz vis-timeline
+npm install /path/to/chronovis-react-kit-0.4.0-beta.1.tgz vis-timeline
 ```
 
 ## Quick start
@@ -133,3 +133,13 @@ For repeated searches outside the component, use `createTimelineSearchIndex(even
 ## Contributing
 
 Run the repository's `npm run check` from its root. See root AGENTS.md and docs/RELEASING.md. [MIT License](LICENSE). Third-party dependencies retain their own licenses.
+
+### Horizontal navigation on small screens
+
+When the canvas is wider than its container, a touch-friendly horizontal slider
+appears immediately below it. This moves the physical canvas without changing
+the selected dates or zoom. Native scrolling and keyboard arrows remain
+available; the slider stays synchronized with scroll and resize. The date
+slider above the timeline remains independent and pans the time window after
+zooming in. Set `--chronovis-canvas-min-width` (default `960px`) to tune the
+minimum readable chart width. A smaller value may truncate event labels on phones.

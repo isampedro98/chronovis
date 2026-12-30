@@ -37,3 +37,10 @@ all retained nodes, not total process or GPU memory. Item counts are DOM nodes
 machine, viewport (1440×1000), engine and versions.
 
 From beta.4 the default list mounts at most 100 rows and a window above 300 events uses a density summary. The harness reports the mode (individual, paginated, summary) explicitly. Compare mount times together with mode and DOM counts, not as equivalent rendering work. Run `python smoke-window.py` against the beta.4 fixture to verify the overview, zoom-to-detail, reset, list pagination and selection.
+
+Run the Next.js demo locally (`npm run dev` or a production build with
+`npm start`), then `python smoke-mobile.py` to verify the physical canvas
+slider on a 390px touch viewport, keyboard endpoints, native scroll sync,
+independent date window, playground settings, and disappearance when the
+canvas fits on desktop. Override `CHRONOVIS_DEMO_URL` for another host or
+GitHub Pages base path.

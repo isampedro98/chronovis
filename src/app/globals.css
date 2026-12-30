@@ -42,3 +42,21 @@ body { background: #eeece5; color: #1d2b31; font-family: "IBM Plex Sans", "Segoe
   .atlas-hero__data { grid-template-columns: repeat(3, 1fr); border-left: 0; padding: 0; }
   .atlas-hero__data strong { font-size: 1.8rem; }
 }
+
+.atlas-cta--secondary { margin-left: .6rem; background: transparent; color: #e9d4a9; border: 1px solid #e9d4a9; }
+.playground { margin-top: 1.5rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+.playground-settings, .playground-code { background: #fcfaf6; border: 1px solid #dedbd3; border-radius: 1rem; padding: 1.25rem; min-width: 0; }
+.playground-settings { display: grid; gap: 1rem; }
+.playground h2:not(.chronovis-comparative h2) { font: 500 1.5rem/1.2 Georgia, serif; }
+.playground-settings label { display: grid; gap: .35rem; font-size: .85rem; font-weight: 600; }
+.playground-settings select, .playground-code button { width: 100%; border: 1px solid #dedbd3; border-radius: .5rem; background: white; min-height: 44px; padding: .55rem; }
+.playground-settings .playground-check { display: flex; align-items: center; gap: .5rem; }
+.playground-code { grid-column: 1 / -1; }
+.playground-code button { width: auto; font-weight: 600; }
+.playground-code p { font-size: .85rem; }
+.playground-code pre { border-radius: .75rem; background: #173841; color: #f7f3e9; overflow: auto; padding: 1rem; max-height: 25rem; margin-top: .75rem; font-size: .8rem; }
+@media (max-width: 760px) {
+  .playground { grid-template-columns: minmax(0, 1fr); }
+  .playground-settings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .playground-settings h2 { grid-column: 1/-1; }
+}
