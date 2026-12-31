@@ -1,6 +1,6 @@
 {
   "name": "chronovis",
-  "version": "0.4.0-beta.2",
+  "version": "0.4.0-beta.3",
   "private": true,
   "license": "MIT",
   "scripts": {
@@ -9,7 +9,7 @@
     "lint": "tsc --noEmit",
     "start": "next start",
     "build:kit": "npm --prefix packages/chronovis-react-kit run build",
-    "test": "npm run build:kit && node --test packages/chronovis-react-kit/tests/*.test.cjs && node scripts/validate-demo.cjs",
+    "test": "npm run build:kit && node --test packages/chronovis-react-kit/tests/*.test.cjs && node scripts/validate-demo.cjs && node --test scripts/test-playground.cjs",
     "pack:kit": "npm run build:kit && npm pack --dry-run ./packages/chronovis-react-kit",
     "check": "npm run lint && npm test && npm run build && npm run pack:kit",
     "benchmark:kit": "npm run build:kit && node scripts/benchmark-kit.cjs",
