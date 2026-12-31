@@ -1,5 +1,11 @@
 # Changelog
 
+## Kit 1.0.0 / Demo unchanged (0.4.0-beta.3)
+
+- First stable kit version: comparative timelines, point and range events, context bands, zoom/pan, search, filters, accessible list and details, bibliography, theme tokens, locale overrides and React integration callbacks.
+- JSON/CSV import and export with validation; CLI scaffolding; native ESM and CommonJS, TypeScript declarations and scoped CSS.
+- MIT license; independent demo version. Finalized public API and package metadata for the first npm release.
+
 ## Demo unchanged (0.4.0-beta.3) / Kit 0.9.0-beta.1
 
 - Pre-1.0 API reference, source-link policy and semantic validation; safe lookup for prototype-like IDs and missing references.
