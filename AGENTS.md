@@ -2,7 +2,7 @@
 
 ## Project boundaries
 
-- `src/`: Next.js demonstration, Spanish editorial content and historical dataset.
+- `src/`: Next.js demonstration, bilingual editorial content and historical dataset. Keep locale overlays separate from canonical historical facts.
 - `packages/chronovis-react-kit/`: reusable React timeline toolkit. No imports from demo, Next.js, historical categories or individual event IDs.
 - Keep date/range/search/item mapping logic pure in `src/lib/` within the kit; UI components consume it. Keep renderer integration separate from editorial data.
 - Keep default styles scoped under chronovis classes or the timeline surface. Prefer CSS tokens; preserve legibility and horizontal date alignment. Do not hide information to make layouts fit.

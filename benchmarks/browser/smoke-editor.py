@@ -10,7 +10,7 @@ with sync_playwright() as p:
         options.update(executable_path=os.environ["CHROMIUM_EXECUTABLE"],
                        args=["--no-sandbox", "--disable-dev-shm-usage", "--no-zygote", "--single-process"])
     browser = p.chromium.launch(**options)
-    page = browser.new_page(viewport={"width": 1440, "height": 900}, accept_downloads=True)
+    page = browser.new_page(locale="es-AR", viewport={"width": 1440, "height": 900}, accept_downloads=True)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base + "/playground")

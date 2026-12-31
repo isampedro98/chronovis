@@ -8,7 +8,7 @@ with sync_playwright() as p:
     if os.environ.get("CHROMIUM_EXECUTABLE"):
         opts.update(executable_path=os.environ["CHROMIUM_EXECUTABLE"], args=["--no-sandbox","--disable-dev-shm-usage","--no-zygote","--single-process"])
     browser=p.chromium.launch(**opts)
-    page=browser.new_page(viewport={"width":1440,"height":900})
+    page=browser.new_page(locale="es-AR", viewport={"width":1440,"height":900})
     errors=[];page.on("pageerror",lambda error: errors.append(str(error)))
     page.goto(base+"/playground")
     expect(page.get_by_role("heading",name="Nuevo evento")).to_be_visible()

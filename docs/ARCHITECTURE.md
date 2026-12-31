@@ -29,3 +29,7 @@ The demo resolves source through tsconfig aliases for fast iteration. The npm pa
 - Filtering now updates the existing timeline dataset when its period remains mounted; preserve zoom across temporary period unmounts as a possible follow-up. Dense windows use explicit group counts until narrowed; lists page all matches.
 - Extend localization beyond the built-in EN/ES strings and axis languages; additional nonhistorical examples.
 - Verify estimated contrast and responsive behavior for more datasets. Semantic dataset validation now runs against the demo in CI; add CI coverage for packaged consumer bundlers.
+
+## Demo localization
+
+The static Pages demo uses a client locale provider, initialized to English during prerender and resolved from browser language or a persisted explicit choice after hydration. The shared shell and editor vocabulary is in `src/lib/demo-i18n.ts`. The historical atlas overlays English presentation text using stable IDs, leaving the Spanish editorial dataset, dates, relationships and citations intact. The playground retains a separately configurable preview locale and does not translate user-created or imported project data. Low-level interchange diagnostics from the published kit remain in their original language. None of this requires a new npm package release.
