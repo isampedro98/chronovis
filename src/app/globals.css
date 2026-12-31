@@ -93,3 +93,7 @@ body { background: #eeece5; color: #1d2b31; font-family: "IBM Plex Sans", "Segoe
 .visual-editor-list li span { font-size:.8rem; color:#52636b; }
 .visual-editor .playground-errors { white-space:pre-wrap; }
 @media(max-width:560px) { .visual-editor-form { grid-template-columns:minmax(0,1fr); } }
+
+.demo-language { display: inline-flex; align-items: center; gap: .5rem; flex-wrap: wrap; font-size: .85rem; font-weight: 600; }
+.demo-language select { border: 1px solid #d9d7d0; border-radius: .5rem; padding: .35rem .6rem; color: #20323b; background: #fff; font: inherit; }
+.demo-language select:focus-visible { outline: 2px solid #215d63; outline-offset: 2px; }

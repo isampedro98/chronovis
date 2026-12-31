@@ -1,5 +1,10 @@
 # Changelog
 
+## Demo 0.5.0-beta.1 / Kit unchanged (1.0.0)
+
+- English-first repository README and published npm/release links.
+- English and Spanish demo shell, atlas display translations, browser language detection and persistent language selector. Localized playground editor, settings and feedback; project data and npm kit remain unchanged.
+
 ## Kit 1.0.0 / Demo unchanged (0.4.0-beta.3)
 
 - First stable kit version: comparative timelines, point and range events, context bands, zoom/pan, search, filters, accessible list and details, bibliography, theme tokens, locale overrides and React integration callbacks.

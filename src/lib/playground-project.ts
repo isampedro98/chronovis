@@ -58,7 +58,7 @@ function validate(dataset: EditableTimelineDataset): EditResult {
 }
 
 /** Keep original IDs and advanced metadata; validate before committing an edit. */
-export function saveVisualEvent(dataset: EditableTimelineDataset, draft: EventDraft, id?: string): EditResult {
+export function saveVisualEvent(dataset: EditableTimelineDataset, draft: EventDraft, id?: string, locale: "en" | "es-AR" = "es-AR"): EditResult {
   const old = id ? dataset.events.find(event => event.id === id) : undefined;
   if (id && !old) return fail("El evento ya no existe.");
   if (!draft.title.trim()) return fail("Ingresá un título.");
@@ -88,7 +88,7 @@ export function saveVisualEvent(dataset: EditableTimelineDataset, draft: EventDr
   if (draft.type === "range") event.end = draft.end;
   else { delete event.end; delete event.isOngoing; }
   const start = Date.parse(event.start), end = Date.parse(event.end ?? event.start);
-  const autoIndex = periods.findIndex(item => item.id === AUTO_PERIOD_ID && item.title === AUTO_PERIOD_TITLE);
+  const autoIndex = periods.findIndex(item => item.id === AUTO_PERIOD_ID && [AUTO_PERIOD_TITLE, "Automatic period"].includes(item.title));
   const covered = periods.some(item => Date.parse(item.rangeStart) <= start && Date.parse(item.rangeEnd) >= end);
   if (!covered) {
     // Only expand the app's own generated period, never rewrite imported periods.
@@ -97,7 +97,7 @@ export function saveVisualEvent(dataset: EditableTimelineDataset, draft: EventDr
     let max = Math.max(end, prior ? Date.parse(prior.rangeEnd) : end);
     if (min === max) { if (max < Date.parse("9999-12-31")) max += 86400000; else min -= 86400000; }
     const period = { id: prior?.id ?? (periods.some(p => p.id === AUTO_PERIOD_ID) ? uniqueId("period", periods.map(p => p.id)) : AUTO_PERIOD_ID),
-      title: AUTO_PERIOD_TITLE, rangeStart: isoDate(min), rangeEnd: isoDate(max) };
+      title: prior?.title ?? (locale === "en" ? "Automatic period" : AUTO_PERIOD_TITLE), rangeStart: isoDate(min), rangeEnd: isoDate(max) };
     if (prior) periods[autoIndex] = { ...prior, ...period }; else periods.push(period);
   }
   return validate({ ...dataset, groups, categories, periods, events: old ? dataset.events.map(item => item.id === old.id ? event : item) : [...dataset.events, event] });

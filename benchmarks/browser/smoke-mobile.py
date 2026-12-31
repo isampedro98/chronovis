@@ -9,7 +9,7 @@ with sync_playwright() as p:
         options.update(executable_path=os.environ["CHROMIUM_EXECUTABLE"],
                        args=["--no-sandbox", "--disable-dev-shm-usage", "--no-zygote", "--single-process"])
     browser = p.chromium.launch(**options)
-    page = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    page = browser.new_page(locale="es-AR", viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base + "/")
@@ -41,7 +41,7 @@ with sync_playwright() as p:
     expect(page.locator(".chronovis-block__eyebrow")).to_have_text("Research project")
     page.get_by_label("Tema").select_option("dark")
     expect(page.locator(".chronovis-comparative")).to_have_attribute("data-chronovis-theme", "dark")
-    page.get_by_label("Idioma").select_option("es-AR")
+    page.get_by_role("combobox", name="Idioma de la timeline").select_option("es-AR")
     expect(page.get_by_role("button", name="Acercar")).to_be_visible()
     page.get_by_label("Barras").select_option("0")
     expect(page.locator(".chronovis-comparative")).to_have_attribute("style", "--chronovis-bar-radius: 0px;")

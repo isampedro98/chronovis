@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
+import { DemoLanguageProvider } from "@/components/demo-language";
 
 import "vis-timeline/styles/vis-timeline-graph2d.css";
 import "chronovis-react-kit/styles/base.css";
 import "@/app/globals.css";
 
 export const metadata: Metadata = {
-  title: "Líneas temporales de guerra y tecnología",
+  title: "Chronovis — Interactive comparative timelines",
   description:
-    "Visualización interactiva que compara conflicto geopolítico y cambio tecnológico entre 1914 y 2026."
+    "Open-source React timeline toolkit, interactive historical atlas and JSON/CSV playground."
 };
 
 export default function RootLayout({
@@ -16,8 +17,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
-      <body>{children}</body>
+    <html lang="en">
+      <body><DemoLanguageProvider>{children}</DemoLanguageProvider></body>
     </html>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useDemoLanguage } from "./demo-language";
 
 import { useEffect, useState } from "react";
 import { ComparativeTimeline, type TimelineTheme, type EditableTimelineDataset } from "chronovis-react-kit";
@@ -10,6 +11,7 @@ import { parseProjectSnapshot, PROJECT_KEY, type ProjectSnapshot, type ProjectEx
 const blank: EditableTimelineDataset = { groups: [], categories: [], periods: [], events: [] };
 
 export function TimelinePlayground() {
+  const { t, diagnostic } = useDemoLanguage();
   const [example, setExample] = useState<ProjectExample>("software");
   const [data, setData] = useState<EditableTimelineDataset>(software);
   const [revision, setRevision] = useState(0);
@@ -48,7 +50,7 @@ export function TimelinePlayground() {
     } catch { setStorageStatus("No se pudo guardar localmente. Descargá una copia JSON."); }
   }, [ready, storageBlocked, example, data, theme, locale, legend, radius]);
   function switchMode(next: typeof mode) {
-    if (next === mode || (dirty && !window.confirm("¿Descartar los cambios sin aplicar?"))) return;
+    if (next === mode || (dirty && !window.confirm(t("¿Descartar los cambios sin aplicar?")))) return;
     setDirty(false); setMode(next);
   }
   const hasSources = Boolean(data.sources?.length);
@@ -73,7 +75,7 @@ export default function MyTimeline() {
 }`;
   function selectExample(value: typeof example) {
     if (value === "custom") return;
-    if (!window.confirm("¿Reemplazar los datos del editor? Exportá los cambios que quieras conservar.")) return;
+    if (!window.confirm(t("¿Reemplazar los datos del editor? Exportá los cambios que quieras conservar."))) return;
     setExample(value); setData(value === "software" ? software : value === "research" ? research : blank);
     setRevision(n => n + 1); setEditorRevision(n => n + 1); setCopyStatus(""); setDirty(false);
   }
@@ -86,42 +88,42 @@ export default function MyTimeline() {
   }
   return <div className="playground">
     <section className="playground-settings" aria-labelledby="settings-title">
-      <h2 id="settings-title">Configuración</h2>
-      <label>Proyecto<select value={example} onChange={e => selectExample(e.target.value as typeof example)}>
-        <option value="software">Desarrollo de software</option><option value="research">Investigación</option>
-        <option value="blank">Proyecto vacío</option>{example === "custom" && <option value="custom">Proyecto personalizado</option>}
+      <h2 id="settings-title">{t("Configuración")}</h2>
+      <label>{t("Proyecto")}<select value={example} onChange={e => selectExample(e.target.value as typeof example)}>
+        <option value="software">{t("Desarrollo de software")}</option><option value="research">{t("Investigación")}</option>
+        <option value="blank">{t("Proyecto vacío")}</option>{example === "custom" && <option value="custom">{t("Proyecto personalizado")}</option>}
       </select></label>
-      <label>Tema<select value={theme} onChange={e => setTheme(e.target.value as TimelineTheme)}>
-        <option value="light">Claro</option><option value="dark">Oscuro</option><option value="system">Sistema</option>
+      <label>{t("Tema")}<select value={theme} onChange={e => setTheme(e.target.value as TimelineTheme)}>
+        <option value="light">{t("Claro")}</option><option value="dark">{t("Oscuro")}</option><option value="system">{t("Sistema")}</option>
       </select></label>
-      <label>Idioma<select value={locale} onChange={e => setLocale(e.target.value as "en" | "es-AR")}>
+      <label>{t("Idioma de la timeline")}<select value={locale} onChange={e => setLocale(e.target.value as "en" | "es-AR")}>
         <option value="en">English</option><option value="es-AR">Español</option>
       </select></label>
-      <label>Barras<select value={radius} onChange={e => setRadius(Number(e.target.value))}>
-        <option value={999}>Ovaladas</option><option value={6}>Redondeadas</option><option value={0}>Rectas</option>
+      <label>{t("Barras")}<select value={radius} onChange={e => setRadius(Number(e.target.value))}>
+        <option value={999}>{t("Ovaladas")}</option><option value={6}>{t("Redondeadas")}</option><option value={0}>{t("Rectas")}</option>
       </select></label>
-      <label className="playground-check"><input type="checkbox" checked={legend} onChange={e => setLegend(e.target.checked)} /> Mostrar leyenda</label>
-      <p className="playground-help">Los cambios aplicados y el diseño se guardan en este navegador. No hay sincronización entre dispositivos; descargá copias JSON.</p>
-    <p role="status" className="playground-help">{storageStatus}</p>
-      {storageBlocked && <button type="button" onClick={() => { if (window.confirm("¿Reemplazar la copia local con el proyecto actual?")) setStorageBlocked(false); }}>Reactivar guardado local</button>}
+      <label className="playground-check"><input type="checkbox" checked={legend} onChange={e => setLegend(e.target.checked)} /> {t("Mostrar leyenda")}</label>
+      <p className="playground-help">{t("Los cambios aplicados y el diseño se guardan en este navegador. No hay sincronización entre dispositivos; descargá copias JSON.")}</p>
+    <p role="status" className="playground-help">{diagnostic(storageStatus)}</p>
+      {storageBlocked && <button type="button" onClick={() => { if (window.confirm(t("¿Reemplazar la copia local con el proyecto actual?"))) setStorageBlocked(false); }}>{t("Reactivar guardado local")}</button>}
     </section>
     <div className="playground-workspace">
-      <div className="playground-editor-switch" aria-label="Modo de edición">
-        <button type="button" aria-pressed={mode === "visual"} onClick={() => switchMode("visual")}>Editor visual</button>
+      <div className="playground-editor-switch" aria-label={t("Modo de edición")}>
+        <button type="button" aria-pressed={mode === "visual"} onClick={() => switchMode("visual")}>{t("Editor visual")}</button>
         <button type="button" aria-pressed={mode === "data"} onClick={() => switchMode("data")}>JSON / CSV</button>
       </div>
       {ready && (mode === "visual" ? <VisualEventEditor key={editorRevision} dataset={data} onApply={applyData} onDirty={setDirty} /> : <DatasetEditor key={editorRevision} dataset={data} onApply={applyData} onDirty={setDirty} />)}
-      <section className="playground-preview" aria-label="Vista previa">
-        <div className="playground-preview-heading"><h2>Vista previa</h2><span>{data.events.length} eventos · {data.groups.length} grupos</span></div>
+      <section className="playground-preview" aria-label={t("Vista previa")}>
+        <div className="playground-preview-heading"><h2>{t("Vista previa")}</h2><span>{data.events.length} {t("eventos")} · {data.groups.length} {t("grupos")}</span></div>
         <ComparativeTimeline key={revision} {...data} theme={theme} locale={locale} showLegend={legend} showBibliography={hasSources}
           style={{ "--chronovis-bar-radius": `${radius}px` }} />
       </section>
     </div>
     <section className="playground-code">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2>Tu código React</h2><button type="button" onClick={copyCode}>Copiar código</button>
+        <h2>{t("Tu código React")}</h2><button type="button" onClick={copyCode}>{t("Copiar código")}</button>
       </div>
-      <p role="status">{copyStatus}</p>
+      <p role="status">{diagnostic(copyStatus)}</p>
       <pre tabIndex={0}><code>{code}</code></pre>
     </section>
   </div>;

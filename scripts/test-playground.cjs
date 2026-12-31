@@ -40,3 +40,23 @@ test("snapshot validation preserves appearance and rejects corrupted data",()=>{
   assert.deepEqual(parseProjectSnapshot(JSON.stringify(saved)),saved);
   for(const value of ["{",JSON.stringify({...saved,version:2}),JSON.stringify({...saved,theme:"bad"}),JSON.stringify({...saved,data:{events:42}})]) assert.equal(parseProjectSnapshot(value),null);
 });
+
+
+test("demo locale selection and automatic period labels preserve project data", () => {
+  const i18nFile = path.resolve(__dirname, "../src/lib/demo-i18n.ts");
+  const translated = {};
+  new Function("exports", ts.transpileModule(fs.readFileSync(i18nFile, "utf8"), {compilerOptions:{module:ts.ModuleKind.CommonJS}}).outputText)(translated);
+  assert.equal(translated.resolveDemoLocale("es-MX"), "es-AR");
+  assert.equal(translated.resolveDemoLocale("sv-SE"), "en");
+  assert.equal(translated.translate("en", "Nuevo evento"), "New event");
+  assert.equal(translated.translate("es-AR", "Nuevo evento"), "Nuevo evento");
+  assert.equal(translated.translateDiagnostic("en", "unknown issue"), "unknown issue");
+  const result = saveVisualEvent(blank, {...eventDraft(blank), title:"User text",start:"2027-01-01",newGroup:"Research",newCategory:"Work"}, undefined, "en");
+  assert.equal(result.ok,true);
+  assert.equal(result.dataset.periods[0].title,"Automatic period");
+  const next = saveVisualEvent(result.dataset,{...eventDraft(result.dataset), title:"Otro",start:"2028-01-01"},undefined,"es-AR");
+  assert.equal(next.ok,true);
+  assert.equal(next.dataset.periods.length,1);
+  assert.equal(next.dataset.periods[0].title,"Automatic period");
+  assert.equal(next.dataset.events[0].title,"User text");
+});

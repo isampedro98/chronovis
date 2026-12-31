@@ -1,8 +1,27 @@
-# Chronovis — Guerra y tecnología
+# Chronovis
 
-[Demo pública](https://isampedro98.github.io/chronovis/) · [Documentación del kit](packages/chronovis-react-kit/README.md) · [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Releases](docs/RELEASING.md)
+**Open-source React and TypeScript toolkit for interactive comparative timelines.**
 
-Visualización comparativa de conflictos geopolíticos y avances científicos y tecnológicos entre 1914 y 2026. Comparte un eje temporal para explorar asociaciones, no para establecer causalidad automática.
+[Live demo](https://isampedro98.github.io/chronovis/) · [Playground](https://isampedro98.github.io/chronovis/playground/) · [npm](https://www.npmjs.com/package/chronovis-react-kit) · [API](docs/API.md) · [Kit documentation](packages/chronovis-react-kit/README.md) · [Releases](https://github.com/isampedro98/chronovis/releases)
+
+Chronovis helps developers visualize overlapping events on a shared time axis. It supports multiple tracks, custom categories, point and range events, zoom, search, filters, an accessible list, source citations and JSON/CSV import and export. The historical atlas compares geopolitical conflicts and scientific and technological developments from 1914 to 2026 as an example; the reusable kit is not limited to historical datasets.
+
+## Install
+
+In an existing React 19 application:
+
+```sh
+npm install chronovis-react-kit vis-timeline
+npx chronovis-react-kit init ChronovisExample.tsx
+```
+
+The CLI creates a starter React component without overwriting an existing file. The [kit documentation](packages/chronovis-react-kit/README.md) includes a complete example, CSS imports, configurable themes, locales and integration callbacks. Node.js 20+ is required for development and the CLI.
+
+## Explore
+
+- **Historical atlas:** compare events on a shared timeline and explore their linked sources. Temporal association is not evidence of causation.
+- **Playground:** create, edit, import and export projects locally, change appearance, and copy React code.
+- **Language:** the demo supports English and Spanish, detects the browser language on first visit, and remembers the site preference. The playground's preview language can be configured independently. User-entered dataset content is not automatically translated.
 
 ## Development
 
@@ -39,10 +58,10 @@ Each event requires a unique ID, title, group/category, point or range type, ISO
 
 ## Version status
 
-- Demo: **0.4.0-beta.3**
-- Kit: **1.0.0**. See [npm registry](https://www.npmjs.com/package/chronovis-react-kit) for publication availability.
+- Demo: **0.5.0-beta.1**
+- Kit: **1.0.0** — [published on npm](https://www.npmjs.com/package/chronovis-react-kit/v/1.0.0).
 
-The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. First npm publication is reserved for **1.0.0**. See [release checklist](docs/RELEASING.md), [1.0 readiness](docs/RELEASE_READINESS.md) and [performance measurements](docs/PERFORMANCE.md).
+The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. The first stable npm release is **1.0.0**. See [release checklist](docs/RELEASING.md), [1.0 readiness](docs/RELEASE_READINESS.md) and [performance measurements](docs/PERFORMANCE.md).
 
 ## License
 
