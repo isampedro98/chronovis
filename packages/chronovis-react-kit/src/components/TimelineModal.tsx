@@ -3,6 +3,7 @@
 import { useTimelineLocale } from "./TimelineLocaleProvider";
 
 import { useEffect, useId, useRef, type ReactNode } from "react";
+import { safeSourceUrl } from "../lib/source-url";
 import { formatTimelineEventDate } from "../lib/date";
 import type { TimelineCategory, TimelineEvent, TimelineSource } from "../types/timeline";
 
@@ -40,6 +41,7 @@ export function TimelineModal({
   const { locale, messages: m } = useTimelineLocale();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
+  const titleRef = useRef<HTMLHeadingElement>(null);
   const isOpen = event !== null;
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -51,6 +53,10 @@ export function TimelineModal({
       if (previous instanceof HTMLElement && previous.isConnected) previous.focus();
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    if (event?.id) titleRef.current?.focus();
+  }, [event?.id]);
 
   if (!event) {
     return null;
@@ -64,7 +70,7 @@ export function TimelineModal({
         <div className="chronovis-modal-header">
           <div>
 
-            <h2 id={titleId} className="chronovis-modal-title">{event.title}</h2>
+            <h2 ref={titleRef} tabIndex={-1} id={titleId} className="chronovis-modal-title">{event.title}</h2>
             <p className="chronovis-modal-date">{formatTimelineEventDate(event, locale, m.ongoing)}</p>
           </div>
 
@@ -117,12 +123,14 @@ export function TimelineModal({
           {sources.length > 0 && <section>
             <p className="chronovis-modal-section-label">{m.sources}</p>
             <div className="chronovis-modal-sources">
-              {sources.map((source) => (
-                <a
+              {sources.map((source) => {
+                const href = safeSourceUrl(source.url);
+                const Tag = href ? "a" : "div";
+                return <Tag
                   key={source.id}
-                  href={source.url}
-                  target="_blank"
-                  rel="noreferrer"
+                  href={href}
+                  target={href ? "_blank" : undefined}
+                  rel={href ? "noopener noreferrer" : undefined}
                   title={source.fullTitle ?? source.title}
                   className="chronovis-modal-source"
                 >
@@ -135,8 +143,8 @@ export function TimelineModal({
                     ) : null}
                     <p className="chronovis-modal-source-publisher">{source.publisher}</p>
                   </div>
-                </a>
-              ))}
+                </Tag>;
+              })}
             </div>
           </section>}
         </div>}

@@ -1,3 +1,4 @@
+import { safeSourceUrl } from "./source-url";
 import type { TimelineCategory, TimelineEvent, TimelineGroup, TimelinePeriod, TimelineSource } from "../types/timeline";
 
 export interface TimelineDataset {
@@ -43,7 +44,10 @@ export function validateTimelineDataset(dataset: TimelineDataset): TimelineValid
   const categoryIds = ids(dataset.categories, "categories");
   const eventIds = ids(dataset.events, "events");
   ids(dataset.periods, "periods");
-  const sourceIds = dataset.sources ? ids(dataset.sources, "sources") : undefined;
+  const sourceIds = ids(dataset.sources ?? [], "sources");
+  dataset.sources?.forEach((source, i) => {
+    if (!safeSourceUrl(source.url)) report("invalid-source-url", `sources[${i}].url`, "Expected an absolute HTTP or HTTPS URL without credentials.");
+  });
   const categoryById = new Map(dataset.categories.map(category => [category.id, category]));
   const renderIds = new Set<string>();
   const hex = /^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
@@ -70,7 +74,7 @@ export function validateTimelineDataset(dataset: TimelineDataset): TimelineValid
     event.relatedEventIds.forEach((id, j) => {
       if (!eventIds.has(id)) report("unknown-related-event", `${path}.relatedEventIds[${j}]`, id);
     });
-    if (sourceIds) event.sourceIds?.forEach((id, j) => {
+    event.sourceIds?.forEach((id, j) => {
       if (!sourceIds.has(id)) report("unknown-source", `${path}.sourceIds[${j}]`, id);
     });
     for (const id of event.renderAsContextBand ? [event.id + "--band", event.id + "--label"] : [event.id]) {

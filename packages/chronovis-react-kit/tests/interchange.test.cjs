@@ -48,3 +48,14 @@ test("empty projects and invalid file sizes behave predictably", () => {
   assert.equal(importTimelineJson(" ".repeat(3000001)).ok, false);
   assert.equal(importTimelineCsv(" ".repeat(3000001)).ok, false);
 });
+
+test("typed validation and untrusted import enforce the same source URL policy", () => {
+  const { validateTimelineDataset } = require("../dist");
+  for (const url of ["https:example.org", "//example.org", "file:///tmp/x", "https://user:pass@example.org", "data:text/html,x"]) {
+    const bad = { ...fixture, sources: [{ ...fixture.sources[0], url }] };
+    assert.equal(parseTimelineDataset(bad).ok, false);
+    assert.ok(validateTimelineDataset(bad).some(issue => issue.code === "invalid-source-url"));
+  }
+  assert.ok(validateTimelineDataset({ ...fixture, sources: undefined }).some(issue => issue.code === "unknown-source"));
+  assert.deepEqual(validateTimelineDataset(fixture), []);
+});

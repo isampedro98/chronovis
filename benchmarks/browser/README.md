@@ -49,3 +49,5 @@ For the data editor, run `python smoke-editor.py` against the running demo
 (`CHRONOVIS_DEMO_URL` optional). Covers invalid drafts, file imports, actual
 JSON/CSV downloads and reimports, search/details, source links, literal group
 labels and mobile overflow.
+
+Run `python smoke-interaction.py` against the packed Vite fixture to check canvas keyboard selection, category/period filters and the empty state.

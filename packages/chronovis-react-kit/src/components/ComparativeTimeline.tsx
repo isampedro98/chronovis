@@ -115,16 +115,16 @@ function ComparativeTimelineContent({
   );
 
   const eventsById = useMemo(
-    () => Object.fromEntries(events.map((event) => [event.id, event])) as Record<string, TimelineEvent>,
+    () => new Map(events.map((event) => [event.id, event])),
     [events]
   );
   const handleSelect = useCallback((id: string | null) => {
-    const event = id ? eventsById[id] ?? null : null;
+    const event = id ? eventsById.get(id) ?? null : null;
     if (controlledSelection === undefined) setInternalSelection(event?.id ?? null);
     onEventSelect?.(event);
   }, [controlledSelection, eventsById, onEventSelect]);
   const sourcesById = useMemo(
-    () => Object.fromEntries(sources.map((source) => [source.id, source])) as Record<string, TimelineSource>,
+    () => new Map(sources.map((source) => [source.id, source])),
     [sources]
   );
 
@@ -145,14 +145,14 @@ function ComparativeTimelineContent({
     }
 
     return Array.from(new Set(events.flatMap((event) => event.sourceIds ?? [])))
-      .map((sourceId) => sourcesById[sourceId])
-      .filter(Boolean)
+      .map((sourceId) => sourcesById.get(sourceId))
+      .filter(source => source !== undefined)
       .sort((left, right) => {
         const leftKindLabel = left.kind
-          ? sourceKindLabels?.[left.kind] ?? messages.otherSources
+          ? (sourceKindLabels && Object.prototype.hasOwnProperty.call(sourceKindLabels, left.kind) ? sourceKindLabels[left.kind] : messages.otherSources)
           : messages.otherSources;
         const rightKindLabel = right.kind
-          ? sourceKindLabels?.[right.kind] ?? messages.otherSources
+          ? (sourceKindLabels && Object.prototype.hasOwnProperty.call(sourceKindLabels, right.kind) ? sourceKindLabels[right.kind] : messages.otherSources)
           : messages.otherSources;
         const kindCompare = leftKindLabel.localeCompare(rightKindLabel, locale);
 
@@ -171,26 +171,26 @@ function ComparativeTimelineContent({
       .map((source) => ({
         ...source,
         kindLabel: source.kind
-          ? sourceKindLabels?.[source.kind] ?? messages.otherSources
+          ? (sourceKindLabels && Object.prototype.hasOwnProperty.call(sourceKindLabels, source.kind) ? sourceKindLabels[source.kind] : messages.otherSources)
           : messages.otherSources
       }));
   }, [events, showBibliography, sourceKindLabels, sourcesById, locale, messages.otherSources]);
 
-  const selectedEvent = selectedEventId ? eventsById[selectedEventId] ?? null : null;
+  const selectedEvent = selectedEventId ? eventsById.get(selectedEventId) ?? null : null;
   const selectedCategory = selectedEvent
     ? categories.find((item) => item.id === selectedEvent.category) ?? null
     : null;
   const selectedRelatedEvents = selectedEvent
-    ? selectedEvent.relatedEventIds.map((eventId) => eventsById[eventId]).filter(Boolean)
+    ? selectedEvent.relatedEventIds.map((eventId) => eventsById.get(eventId)).filter(event => event !== undefined)
     : [];
   const selectedSources: ComparativeTimelineSource[] = selectedEvent
     ? (selectedEvent.sourceIds ?? [])
-        .map((sourceId) => sourcesById[sourceId])
-        .filter(Boolean)
+        .map((sourceId) => sourcesById.get(sourceId))
+        .filter(source => source !== undefined)
         .map((source) => ({
           ...source,
           kindLabel: source.kind
-            ? sourceKindLabels?.[source.kind] ?? messages.otherSources
+            ? (sourceKindLabels && Object.prototype.hasOwnProperty.call(sourceKindLabels, source.kind) ? sourceKindLabels[source.kind] : messages.otherSources)
             : messages.otherSources
         }))
     : [];

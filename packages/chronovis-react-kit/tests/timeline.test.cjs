@@ -189,3 +189,32 @@ test("list pagination preserves all events without omissions or duplication", ()
   assert.equal(getListPage(ids,0,0).items.length,100);
   assert.deepEqual(getListPage([],9).items,[]);
 });
+
+test("direct React consumers cannot turn unsafe URLs into source links", () => {
+  const { TimelineModal, SourcesBibliography } = require("../dist");
+  const source = { id: "s", title: "Source title", publisher: "Publisher" };
+  for (const url of ["javascript:alert(1)", "data:text/html,hello", "file:///etc/passwd", "//example.org", "https:example.org", "https://user:pass@example.org"]) {
+    const entry = { ...source, url };
+    for (const [Component, props] of [
+      [TimelineModal, { event, sources: [entry], onClose() {}, onSelectEvent() {} }],
+      [SourcesBibliography, { entries: [entry] }]
+    ]) {
+      const html = renderToStaticMarkup(React.createElement(Component, props));
+      assert.match(html, /Source title/);
+      assert.doesNotMatch(html, /href=/);
+    }
+  }
+  const html = renderToStaticMarkup(React.createElement(SourcesBibliography, { entries: [{ ...source, url: "https://example.org" }] }));
+  assert.match(html, /href="https:\/\/example.org"/);
+  assert.match(html, /rel="noopener noreferrer"/);
+});
+
+test("missing references and prototype-like IDs are safe for direct consumers", () => {
+  const props = { ...baseProps, events: [{ ...event, relatedEventIds: ["constructor", "toString"], sourceIds: ["constructor", "toString", "s"] }],
+    sources: [{ id: "s", title: "Source title", publisher: "Publisher", kind: "constructor", url: "https://example.org" }],
+    sourceKindLabels: {}, defaultSelectedEventId: event.id };
+  assert.doesNotThrow(() => renderToStaticMarkup(React.createElement(ComparativeTimeline, props)));
+  assert.doesNotThrow(() => renderToStaticMarkup(React.createElement(ComparativeTimeline, { ...props, defaultSelectedEventId: "constructor", selectedEventId: "constructor" })));
+  const html = renderToStaticMarkup(React.createElement(ComparativeTimeline, { ...props, events: [{ ...event, id: "constructor" }], defaultSelectedEventId: "constructor" }));
+  assert.match(html, /chronovis-modal-title/);
+});
