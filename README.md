@@ -31,7 +31,7 @@ Open http://localhost:3000. The demo uses Next.js App Router, React, TypeScript,
 | `docs` | architecture, roadmap and release process |
 | `AGENTS.md` | contributor and coding agent rules |
 
-The demo consumes kit source via TypeScript aliases; the published kit will consume compiled JS and declarations. The demo and kit have independent semantic versions.
+The demo consumes kit source via TypeScript aliases; the npm kit contains compiled JS and declarations. The demo and kit have independent semantic versions.
 
 ## Editing data
 
@@ -40,7 +40,7 @@ Each event requires a unique ID, title, group/category, point or range type, ISO
 ## Version status
 
 - Demo: **0.4.0-beta.3**
-- Kit: **0.9.0-beta.1**, package candidate; not published to npm yet.
+- Kit: **1.0.0**. See [npm registry](https://www.npmjs.com/package/chronovis-react-kit) for publication availability.
 
 The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. First npm publication is reserved for **1.0.0**. See [release checklist](docs/RELEASING.md), [1.0 readiness](docs/RELEASE_READINESS.md) and [performance measurements](docs/PERFORMANCE.md).
 

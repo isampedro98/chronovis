@@ -2,9 +2,9 @@
 
 React toolkit for comparative historical and editorial timelines. Supports arbitrary tracks and categories, point/range events, contextual bands, zoom, search, filters, list view, details and source bibliography.
 
-**Status:** 0.9.0-beta.1 development candidate, not yet published to npm. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
+**Version:** 1.0.0. Spanish and English UI translations, locale-specific dates, custom message overrides, light/dark/system themes and integration callbacks are available.
 
-## Install after the first stable npm release (1.0.0)
+## Install
 
 ```sh
 npm install chronovis-react-kit@1.0.0 vis-timeline
@@ -13,14 +13,14 @@ npx chronovis-react-kit@1.0.0 init ChronovisExample.tsx
 
 Requires React 19, React DOM 19 and Node.js 20+ for development/CLI. The CLI creates a sample component without overwriting files, installing packages or modifying your application.
 
-Until publication, build and install a local tarball from the repository:
+For local development or before the registry version is available, build and install a tarball from the repository:
 
 ```sh
 npm ci
 npm run build:kit
 npm pack ./packages/chronovis-react-kit
 # in an existing React application:
-npm install /path/to/chronovis-react-kit-0.9.0-beta.1.tgz vis-timeline
+npm install /path/to/chronovis-react-kit-1.0.0.tgz vis-timeline
 ```
 
 ## Quick start
