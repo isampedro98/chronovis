@@ -1,5 +1,10 @@
 # Changelog
 
+## Demo unchanged (0.4.0-beta.3) / Kit 0.9.0-beta.1
+
+- Pre-1.0 API reference, source-link policy and semantic validation; safe lookup for prototype-like IDs and missing references.
+- Move focus to the detail title when opening or navigating between related events, retaining opener focus restoration.
+
 ## Demo 0.4.0-beta.3 / Kit unchanged (0.4.0-beta.2)
 
 - Visual event editor for creating, updating and deleting point/range events; create groups/categories and automatic periods from blank projects, retain advanced metadata.

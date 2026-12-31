@@ -62,14 +62,21 @@ with sync_playwright() as p:
     data["groups"][0]["content"] = '<b>Plain text</b>'
     data["sources"] = [{"id":"ref","title":"Reference","publisher":"Example","url":"https://example.org"}]
     data["events"][0]["sourceIds"] = ["ref"]
+    data["events"][0]["relatedEventIds"] = [data["events"][1]["id"]]
     page.get_by_label("Contenido JSON").fill(json.dumps(data))
     page.get_by_role("button", name="Aplicar datos").click()
     expect(page.locator(".vis-labelset")).to_contain_text("<b>Plain text</b>")
     assert page.locator(".vis-labelset b").count() == 0
     page.get_by_role("button", name="List", exact=True).click()
-    page.locator(".chronovis-event-list button").first.click()
+    opener = page.locator(".chronovis-event-list button").first
+    opener.click()
     expect(page.locator("dialog[open] a[href='https://example.org']")).to_have_count(1)
+    expect(page.locator(".chronovis-modal-title")).to_be_focused()
+    page.locator(".chronovis-modal-related-button").click()
+    expect(page.locator(".chronovis-modal-title")).to_have_text("Second event")
+    expect(page.locator(".chronovis-modal-title")).to_be_focused()
     page.keyboard.press("Escape")
+    expect(opener).to_be_focused()
     page.set_viewport_size({"width":390,"height":844})
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     expect(page.get_by_label("Contenido JSON")).to_be_visible()

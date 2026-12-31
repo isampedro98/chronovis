@@ -1,6 +1,6 @@
 # Chronovis — Guerra y tecnología
 
-[Demo pública](https://isampedro98.github.io/chronovis/) · [Documentación del kit](packages/chronovis-react-kit/README.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Releases](docs/RELEASING.md)
+[Demo pública](https://isampedro98.github.io/chronovis/) · [Documentación del kit](packages/chronovis-react-kit/README.md) · [API](docs/API.md) · [Arquitectura](docs/ARCHITECTURE.md) · [Releases](docs/RELEASING.md)
 
 Visualización comparativa de conflictos geopolíticos y avances científicos y tecnológicos entre 1914 y 2026. Comparte un eje temporal para explorar asociaciones, no para establecer causalidad automática.
 
@@ -40,9 +40,9 @@ Each event requires a unique ID, title, group/category, point or range type, ISO
 ## Version status
 
 - Demo: **0.4.0-beta.3**
-- Kit: **0.4.0-beta.2**, package candidate; not published to npm yet.
+- Kit: **0.9.0-beta.1**, package candidate; not published to npm yet.
 
-The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. First npm publication is reserved for **1.0.0**. See [release checklist](docs/RELEASING.md) and [performance measurements](docs/PERFORMANCE.md).
+The GitHub repository is public. npm publication and a GitHub release are separate actions and require owner approval. First npm publication is reserved for **1.0.0**. See [release checklist](docs/RELEASING.md), [1.0 readiness](docs/RELEASE_READINESS.md) and [performance measurements](docs/PERFORMANCE.md).
 
 ## License
 

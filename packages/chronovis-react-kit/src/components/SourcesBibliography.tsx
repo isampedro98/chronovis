@@ -2,6 +2,7 @@
 
 import { useTimelineLocale } from "./TimelineLocaleProvider";
 
+import { safeSourceUrl } from "../lib/source-url";
 import type { TimelineSource } from "../types/timeline";
 
 interface SourcesBibliographyEntry extends TimelineSource {
@@ -32,7 +33,9 @@ export function SourcesBibliography({
       </div>
 
       <ol className="chronovis-bibliography__list">
-        {entries.map((source, index) => (
+        {entries.map((source, index) => {
+          const href = safeSourceUrl(source.url);
+          return (
           <li key={source.id} className="chronovis-bibliography__item">
             <div className="chronovis-bibliography__item-row">
               <span className="chronovis-bibliography__index">{index + 1}.</span>
@@ -52,18 +55,18 @@ export function SourcesBibliography({
                   </span>
                   {"."}
                 </p>
-                <a
-                  href={source.url}
+                {href && <a
+                  href={href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="chronovis-bibliography__link"
                 >
                   {consultLabel ?? m.consultSource}
-                </a>
+                </a>}
               </div>
             </div>
           </li>
-        ))}
+        ); })}
       </ol>
     </section>
   );

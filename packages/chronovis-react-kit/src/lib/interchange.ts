@@ -1,3 +1,4 @@
+import { safeSourceUrl } from "./source-url";
 import type { TimelineCategory, TimelineEvent, TimelineGroup, TimelinePeriod, TimelineSource } from "../types/timeline";
 import { validateTimelineDataset, type TimelineValidationIssue } from "./validation";
 import { intersectsPeriodRange } from "./periods";
@@ -72,8 +73,7 @@ export function parseTimelineDataset(value: unknown): DatasetImportResult {
       }
       if (typeof clean.id === "string" && (!clean.id.trim() || clean.id === "__proto__")) issues.push(issue(path + ".id", "Invalid ID."));
       if (kind === "source" && typeof clean.url === "string") {
-        try { if (!["http:", "https:"].includes(new URL(clean.url).protocol)) throw new Error(); }
-        catch { issues.push(issue(path + ".url", "Expected an absolute HTTP or HTTPS URL.")); }
+        if (!safeSourceUrl(clean.url)) issues.push(issue(path + ".url", "Expected an absolute HTTP or HTTPS URL without credentials."));
       }
       return clean;
     });

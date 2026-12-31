@@ -130,7 +130,7 @@ export const TimelineBlock = memo(function TimelineBlock({
   const eventItemMapRef = useRef<Record<string, string[]>>({});
   const itemEventMapRef = useRef<Record<string, string>>({});
   const onSelectRef = useRef(onSelect);
-  const eventsByIdRef = useRef<Record<string, TimelineEvent>>({});
+  const eventsByIdRef = useRef(new Map<string, TimelineEvent>());
   const currentWindowRef = useRef({
     start: new Date(rangeStart),
     end: new Date(rangeEnd)
@@ -155,7 +155,7 @@ export const TimelineBlock = memo(function TimelineBlock({
   const builtData = useMemo(() => buildTimelineItems(renderEvents, categories), [renderEvents, categories]);
   const builtDataRef = useRef(builtData);
   const eventsById = useMemo(
-    () => Object.fromEntries(events.map((event) => [event.id, event])) as Record<string, TimelineEvent>,
+    () => new Map(events.map((event) => [event.id, event])),
     [events]
   );
   const relatedEventMap = useMemo(() => buildRelatedEventMap(events), [events]);
@@ -268,7 +268,7 @@ export const TimelineBlock = memo(function TimelineBlock({
 
   function updateTooltipFromElement(itemId: string, itemElement: HTMLElement) {
     const eventId = itemEventMapRef.current[itemId];
-    const event = eventId ? eventsByIdRef.current[eventId] : null;
+    const event = eventId ? eventsByIdRef.current.get(eventId) : null;
 
     if (!event) {
       return;
@@ -300,7 +300,7 @@ export const TimelineBlock = memo(function TimelineBlock({
     itemElements.forEach((itemElement) => {
       const itemId = getResolvedItemId(itemElement);
       const eventId = itemId ? itemEventMapRef.current[itemId] : null;
-      const event = eventId ? eventsByIdRef.current[eventId] : null;
+      const event = eventId ? eventsByIdRef.current.get(eventId) : null;
 
       if (!itemId || !event) {
         return;
@@ -587,7 +587,7 @@ export const TimelineBlock = memo(function TimelineBlock({
     timeline.setWindow(new Date(nextStart), new Date(nextStart + span), { animation: false });
   }
 
-  const tooltipEvent = tooltip ? eventsById[tooltip.eventId] : null;
+  const tooltipEvent = tooltip ? eventsById.get(tooltip.eventId) : null;
   const tooltipCategory = tooltipEvent
     ? categories.find((item) => item.id === tooltipEvent.category)
     : null;
