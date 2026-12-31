@@ -15,6 +15,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.goto(base + "/playground")
     expect(page.locator(".vis-timeline")).to_have_count(1, timeout=20000)
+    page.get_by_role("button", name="JSON / CSV").click()
     draft = page.get_by_label("Contenido JSON")
     original = draft.input_value()
     draft.fill("{")

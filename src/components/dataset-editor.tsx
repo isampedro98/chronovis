@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { exportTimelineCsv, exportTimelineJson, importTimelineCsv, importTimelineJson, MAX_DATASET_CHARS, type EditableTimelineDataset, type TimelineValidationIssue } from "chronovis-react-kit";
 
 type Format = "json" | "csv";
@@ -15,7 +15,7 @@ function download(text: string, format: Format, filename = "chronovis") {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function DatasetEditor({ dataset, onApply }: { dataset: EditableTimelineDataset; onApply: (dataset: EditableTimelineDataset) => void }) {
+export function DatasetEditor({ dataset, onApply, onDirty }: { dataset: EditableTimelineDataset; onApply: (dataset: EditableTimelineDataset) => void; onDirty?: (dirty: boolean) => void }) {
   const [format, setFormat] = useState<Format>("json");
   const [draft, setDraft] = useState(() => serialize(dataset, "json"));
   const [issues, setIssues] = useState<TimelineValidationIssue[]>([]);
@@ -24,6 +24,7 @@ export function DatasetEditor({ dataset, onApply }: { dataset: EditableTimelineD
   const readId = useRef(0);
   const baseline = useMemo(() => serialize(dataset, format), [dataset, format]);
   const dirty = draft !== baseline;
+  useEffect(() => { onDirty?.(dirty); }, [dirty, onDirty]);
 
   function switchFormat(next: Format) {
     if (next === format) return;

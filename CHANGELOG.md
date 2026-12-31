@@ -1,5 +1,10 @@
 # Changelog
 
+## Demo 0.4.0-beta.3 / Kit unchanged (0.4.0-beta.2)
+
+- Visual event editor for creating, updating and deleting point/range events; create groups/categories and automatic periods from blank projects, retain advanced metadata.
+- Browser-local persistence of applied data and appearance with validated restoration and failure feedback. JSON/CSV remains available for advanced editing and backup.
+
 ## Demo 0.4.0-beta.2 / Kit 0.4.0-beta.2
 
 - Browser-only dataset editor, local JSON/CSV import, validation, explicit apply, export, CSV template and custom previews.

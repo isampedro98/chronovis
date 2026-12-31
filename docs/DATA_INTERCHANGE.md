@@ -1,6 +1,6 @@
 # Chronovis data interchange (0.4.0-beta.2)
 
-Open the playground to edit a project, import a local JSON or CSV file, validate and apply it, or download the applied dataset. Invalid drafts never replace the preview. No server, upload, or automatic persistence is involved; export before refreshing/closing. View configuration (theme, locale, bar style and legend) is included in generated React code, not dataset files.
+Open the playground to edit a project, import a local JSON or CSV file, validate and apply it, or download the applied dataset. Invalid drafts never replace the preview. No server or upload is involved. From demo 0.4.0-beta.3, applied datasets and appearance are saved in browser localStorage (one project per origin; not synced). Unapplied form and JSON/CSV drafts are not saved. Export backups; browser storage can be cleared or fail. View configuration (theme, locale, bar style and legend) is included in generated React code, not dataset files.
 
 ## JSON
 
